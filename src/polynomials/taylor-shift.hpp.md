@@ -1,29 +1,29 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/mod-sqrt.hpp
     title: src/number-theory/mod-sqrt.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/formal-power-series.hpp
     title: src/polynomials/formal-power-series.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
     title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/binpow.hpp\"\n\n/**\n * Author: Teetat\
@@ -205,7 +205,7 @@ data:
   path: src/polynomials/taylor-shift.hpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
 documentation_of: src/polynomials/taylor-shift.hpp

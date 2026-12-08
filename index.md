@@ -3,7 +3,7 @@ data:
   libraryCategories:
   - name: src/contest
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/contest/template.hpp
       title: src/contest/template.hpp
   - name: src/convolution
@@ -28,7 +28,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/data-structures/segment-tree-beats.hpp
       title: src/data-structures/segment-tree-beats.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/data-structures/treap.hpp
       title: src/data-structures/treap.hpp
     - icon: ':heavy_check_mark:'
@@ -182,6 +182,9 @@ data:
       path: src/miscellaneous/range-xor.hpp
       title: src/miscellaneous/range-xor.hpp
     - icon: ':warning:'
+      path: src/miscellaneous/todd-coxeter.hpp
+      title: src/miscellaneous/todd-coxeter.hpp
+    - icon: ':warning:'
       path: src/miscellaneous/xor-intervals.hpp
       title: src/miscellaneous/xor-intervals.hpp
   - name: src/number-theory
@@ -189,7 +192,7 @@ data:
     - icon: ':warning:'
       path: src/number-theory/barrett.hpp
       title: src/number-theory/barrett.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/binpow.hpp
       title: src/number-theory/binpow.hpp
     - icon: ':warning:'
@@ -210,10 +213,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/number-theory/min25-sieve.hpp
       title: src/number-theory/min25-sieve.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/mod-sqrt.hpp
       title: src/number-theory/mod-sqrt.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/modint.hpp
       title: src/number-theory/modint.hpp
     - icon: ':warning:'
@@ -233,31 +236,31 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/polynomials/fft.hpp
       title: src/polynomials/fft.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/formal-power-series.hpp
       title: src/polynomials/formal-power-series.hpp
     - icon: ':warning:'
       path: src/polynomials/lagrange-interpolate.hpp
       title: src/polynomials/lagrange-interpolate.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/linear-recurrence.hpp
       title: src/polynomials/linear-recurrence.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/multipoint-evaluation.hpp
       title: src/polynomials/multipoint-evaluation.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/ntt.hpp
       title: src/polynomials/ntt.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/polynomial-interpolation.hpp
       title: src/polynomials/polynomial-interpolation.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/subproduct-tree.hpp
       title: src/polynomials/subproduct-tree.hpp
     - icon: ':warning:'
       path: src/polynomials/sum-of-powers.hpp
       title: src/polynomials/sum-of-powers.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/taylor-shift.hpp
       title: src/polynomials/taylor-shift.hpp
   - name: src/string
@@ -265,7 +268,7 @@ data:
     - icon: ':warning:'
       path: src/string/aho-corasick.hpp
       title: src/string/aho-corasick.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/string/manacher.hpp
       title: src/string/manacher.hpp
     - icon: ':warning:'
@@ -277,13 +280,13 @@ data:
     - icon: ':warning:'
       path: src/string/suffix-array-concat.hpp
       title: src/string/suffix-array-concat.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/string/suffix-array.hpp
       title: src/string/suffix-array.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/string/suffix-automaton.hpp
       title: src/string/suffix-automaton.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/string/z-algorithm.hpp
       title: src/string/z-algorithm.hpp
   - name: src/tree
@@ -291,13 +294,13 @@ data:
     - icon: ':warning:'
       path: src/tree/dominator-tree.hpp
       title: src/tree/dominator-tree.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/tree/euler-tour-tree.hpp
       title: src/tree/euler-tour-tree.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/tree/link-cut-tree.hpp
       title: src/tree/link-cut-tree.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/tree/static-top-tree.hpp
       title: src/tree/static-top-tree.hpp
   verificationCategories:
@@ -538,76 +541,76 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
   - name: verify/polynomials/linear-recurrence
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
       title: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
   - name: verify/polynomials/multipoint-evaluation
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
       title: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
   - name: verify/polynomials/ntt
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/ntt/convolution_mod.test.cpp
       title: verify/polynomials/ntt/convolution_mod.test.cpp
   - name: verify/polynomials/polynomial-interpolation
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
       title: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
   - name: verify/polynomials/taylor-shift
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
       title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
   - name: verify/string/manacher
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/string/manacher/enumerate_palindromes.test.cpp
       title: verify/string/manacher/enumerate_palindromes.test.cpp
   - name: verify/string/suffix-array
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/string/suffix-array/number_of_substrings.test.cpp
       title: verify/string/suffix-array/number_of_substrings.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/string/suffix-array/suffixarray.test.cpp
       title: verify/string/suffix-array/suffixarray.test.cpp
   - name: verify/string/suffix-automaton
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/string/suffix-automaton/number_of_substrings.test.cpp
       title: verify/string/suffix-automaton/number_of_substrings.test.cpp
   - name: verify/string/z-algorithm
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/string/z-algorithm/zalgorithm.test.cpp
       title: verify/string/z-algorithm/zalgorithm.test.cpp
   - name: verify/tree/euler-tour-tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
       title: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
   - name: verify/tree/link-cut-tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
       title: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
       title: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
   - name: verify/tree/static-top-tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
       title: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
       title: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
 layout: toppage

@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
   - icon: ':heavy_check_mark:'
     path: src/linear-algebra/gauss-mod.hpp
     title: src/linear-algebra/gauss-mod.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
   _extendedRequiredBy: []

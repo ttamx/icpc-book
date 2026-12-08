@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/tree/static-top-tree.hpp
     title: src/tree/static-top-tree.hpp
   _extendedVerifiedWith:
@@ -168,57 +168,57 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
     title: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
     title: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/ntt/convolution_mod.test.cpp
     title: verify/polynomials/ntt/convolution_mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
     title: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
     title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/manacher/enumerate_palindromes.test.cpp
     title: verify/string/manacher/enumerate_palindromes.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-array/number_of_substrings.test.cpp
     title: verify/string/suffix-array/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-array/suffixarray.test.cpp
     title: verify/string/suffix-array/suffixarray.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-automaton/number_of_substrings.test.cpp
     title: verify/string/suffix-automaton/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/z-algorithm/zalgorithm.test.cpp
     title: verify/string/z-algorithm/zalgorithm.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
     title: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
     title: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
     title: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
     title: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
     title: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/contest/template.hpp\"\n#include<bits/stdc++.h>\n#include<ext/pb_ds/assoc_container.hpp>\n\
@@ -265,7 +265,7 @@ data:
   requiredBy:
   - src/tree/static-top-tree.hpp
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
   - verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp

@@ -6,15 +6,15 @@ data:
     path: src/string/suffix-array-concat.hpp
     title: src/string/suffix-array-concat.hpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-array/number_of_substrings.test.cpp
     title: verify/string/suffix-array/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-array/suffixarray.test.cpp
     title: verify/string/suffix-array/suffixarray.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/string/suffix-array.hpp\"\n\n/**\n * Author: Teetat\
@@ -57,7 +57,7 @@ data:
   requiredBy:
   - src/string/suffix-array-concat.hpp
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/string/suffix-array/suffixarray.test.cpp
   - verify/string/suffix-array/number_of_substrings.test.cpp

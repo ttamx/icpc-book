@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/string/suffix-automaton/number_of_substrings.test.cpp
     title: verify/string/suffix-automaton/number_of_substrings.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/string/suffix-automaton.hpp\"\n\n/**\n * Author: Teetat\
@@ -85,7 +85,7 @@ data:
   path: src/string/suffix-automaton.hpp
   requiredBy: []
   timestamp: '2026-10-03 23:41:23+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/string/suffix-automaton/number_of_substrings.test.cpp
 documentation_of: src/string/suffix-automaton.hpp

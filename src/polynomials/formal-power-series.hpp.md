@@ -1,32 +1,32 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/mod-sqrt.hpp
     title: src/number-theory/mod-sqrt.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/multipoint-evaluation.hpp
     title: src/polynomials/multipoint-evaluation.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/polynomial-interpolation.hpp
     title: src/polynomials/polynomial-interpolation.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/subproduct-tree.hpp
     title: src/polynomials/subproduct-tree.hpp
   - icon: ':warning:'
     path: src/polynomials/sum-of-powers.hpp
     title: src/polynomials/sum-of-powers.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/polynomials/taylor-shift.hpp
     title: src/polynomials/taylor-shift.hpp
   _extendedVerifiedWith:
@@ -42,21 +42,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
     title: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
     title: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
     title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/binpow.hpp\"\n\n/**\n * Author: Teetat\
@@ -307,7 +307,7 @@ data:
   - src/polynomials/subproduct-tree.hpp
   - src/polynomials/polynomial-interpolation.hpp
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
   - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
