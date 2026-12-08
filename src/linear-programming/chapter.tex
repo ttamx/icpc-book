@@ -28,6 +28,15 @@ Free variable & Equality constraint $=$ \\
 \end{tabular}
 \end{center}
 
+\textbf{Writing the dual} (primal is a max; for a min, swap the table's columns):
+\begin{enumerate}[noitemsep]
+\item One dual variable $y_i$ per primal constraint $i$, one dual constraint per primal variable $x_j$.
+\item Dual objective: $\min \sum_i b_i y_i$ (the right-hand sides).
+\item Dual constraint $j$: $\sum_i A_{ij} y_i \;\square\; c_j$ (column $j$ of $A$ vs.\ the cost of $x_j$).
+\item Signs from the table: primal constraint type $\to$ sign of $y_i$; sign of $x_j$ $\to$ type ($\square$) of dual constraint $j$.
+\end{enumerate}
+Why: $\sum_i y_i(\text{row } i)$ bounds $c^T x$ (weak duality); the dual is the best bound.
+
 \textbf{Complementary slackness:} $x, y$ optimal iff feasible and
 $x_j > 0 \Rightarrow$ dual constraint $j$ is tight, $y_i > 0 \Rightarrow$ primal constraint $i$ is tight.
 

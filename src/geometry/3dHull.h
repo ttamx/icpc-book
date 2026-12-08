@@ -41,7 +41,8 @@ vector<F> hull3d(const vector<P3>& A){
 		for(int j=0;j<SZ(FS);j++){
 			F f=FS[j];
 			if(f.q.dot(A[i])>f.q.dot(A[f.a])){
-				E(a,b).rem(f.c);E(a,c).rem(f.b);E(b,c).rem(f.a);
+				E(a,b).rem(f.c);E(a,c).rem(f.b);
+				E(b,c).rem(f.a);
 				swap(FS[j--],FS.back());FS.pop_back();
 			}
 		}

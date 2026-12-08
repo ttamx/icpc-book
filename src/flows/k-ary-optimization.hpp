@@ -63,14 +63,17 @@ struct K_aryOptimization{
     void _add2(int i,int j,vector<vector<T>> cost){
         int h=ks[i],w=ks[j];
         _add1(j,cost[0]);
-        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)cost[x][y]-=cost[0][y];
+        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)
+            cost[x][y]-=cost[0][y];
         vector<T> a(h);
         for(int x=0;x<h;x++)a[x]=cost[x][w-1];
         _add1(i,a);
-        for(int x=0;x<h;x++)for(int y=0;y<w;y++)cost[x][y]-=a[x];
+        for(int x=0;x<h;x++)for(int y=0;y<w;y++)
+            cost[x][y]-=a[x];
         for(int x=1;x<h;x++){
             for(int y=0;y<w-1;y++){
-                T w=cost[x][y]+cost[x-1][y+1]-cost[x-1][y]-cost[x][y+1];
+                T w=cost[x][y]+cost[x-1][y+1]
+                    -cost[x-1][y]-cost[x][y+1];
                 assert(w>=0); // monge
                 add_edge(id[i][x],id[j][y+1],w);
             }

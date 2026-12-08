@@ -47,7 +47,7 @@ struct KDTree{
 	KDTree(const vector<P>& vp):root(new Node({ALL(vp)})){}
 	pair<T,P> search(Node *node,const P& p){
 		if(!node->first){
-			// uncomment if we should not find the point itself:
+			// uncomment to not find the point itself:
 			// if(p==node->pt)return {KINF,P()};
 			return make_pair((p-node->pt).dist2(),node->pt);
 		}

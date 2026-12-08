@@ -21,7 +21,8 @@ pair<P,double> mec(vector<P> ps){
 		for(int j=0;j<i;j++)if((o-ps[j]).dist()>r*EPS){
 			o=(ps[i]+ps[j])/2,r=(o-ps[i]).dist();
 			for(int k=0;k<j;k++)if((o-ps[k]).dist()>r*EPS)
-				o=ccCenter(ps[i],ps[j],ps[k]),r=(o-ps[i]).dist();
+				o=ccCenter(ps[i],ps[j],ps[k]),
+					r=(o-ps[i]).dist();
 		}
 	}
 	return {o,r};

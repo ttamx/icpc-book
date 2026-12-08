@@ -1,5 +1,6 @@
 #pragma once
 #include "src/polynomials/ntt.hpp"
+#include "src/number-theory/mod-sqrt.hpp"
 
 /**
  * Author: Teetat T.
@@ -43,7 +44,8 @@ struct FormalPowerSeries:vector<mint>{
     FPS &operator/=(const FPS &r){ // r.back()!=0
         if(this->size()<r.size())return *this=FPS();
         int n=this->size()-r.size()+1;
-        return *this=(rev().pre(n)*r.rev().inv(n)).pre(n).rev();
+        auto q=rev().pre(n)*r.rev().inv(n);
+        return *this=q.pre(n).rev();
     }
     FPS &operator%=(const FPS &r){
         *this-=*this/r*r;
@@ -70,8 +72,9 @@ struct FormalPowerSeries:vector<mint>{
         return res;
     }
     FPS pre(int sz)const{
-        FPS res(this->begin(),this->begin()+min((int)this->size(),sz));
-        if(res.size()<sz)res.resize(sz);
+        int k=min(int(this->size()),sz);
+        FPS res(this->begin(),this->begin()+k);
+        res.resize(sz);
         return res;
     }
     FPS shrink()const{
@@ -112,28 +115,73 @@ struct FormalPowerSeries:vector<mint>{
         return res;
     }
 
+    // Newton with NTT reuse: ntt of size 2m on f mod x^{2m},
+    // wrap-around garbage only lands in the discarded half.
     FPS inv(int deg=-1)const{
         assert(!this->empty()&&(*this)[0]!=mint(0));
         if(deg==-1)deg=this->size();
-        FPS res{mint(1)/(*this)[0]};
-        for(int i=2;i>>1<deg;i<<=1){
-            res=(res*(mint(2)-res*pre(i))).pre(i);
+        using N=NTT<mint>;
+        FPS g{(*this)[0].inv()};
+        for(int m=1;m<deg;m*=2){
+            FPS f=pre(2*m),h=g;
+            h.resize(2*m),N::ntt(f),N::ntt(h);
+            for(int i=0;i<2*m;i++)f[i]*=h[i];
+            N::intt(f),fill(f.begin(),f.begin()+m,0);
+            N::ntt(f);
+            for(int i=0;i<2*m;i++)f[i]*=-h[i];
+            N::intt(f),g.insert(g.end(),f.begin()+m,f.end());
         }
-        return res.pre(deg);
+        return g.pre(deg);
     }
     FPS log(int deg=-1)const{
         assert(!this->empty()&&(*this)[0]==mint(1));
         if(deg==-1)deg=this->size();
-        return (pre(deg).diff()*inv(deg)).pre(deg-1).integral();
+        auto d=pre(deg).diff()*inv(deg);
+        return d.pre(deg-1).integral();
     }
+    // f=exp(h) mod x^m, g=1/f mod x^{m/2}, G=ntt_m(g).
+    // F[0,m) = ntt_m(f) since ntt output is bit-reversed.
     FPS exp(int deg=-1)const{
         assert(this->empty()||(*this)[0]==mint(0));
         if(deg==-1)deg=this->size();
-        FPS res{mint(1)};
-        for(int i=2;i>>1<deg;i<<=1){
-            res=(res*(pre(i)-res.log(i)+mint(1))).pre(i);
+        using N=NTT<mint>;
+        FPS f{1,pre(2)[1]},g{1},G{1,1};
+        for(int m=2;m<deg;m*=2){
+            FPS F=f,z(m),x=pre(m).diff();
+            F.resize(2*m),N::ntt(F);
+            for(int i=0;i<m;i++)z[i]=F[i]*G[i]; // g: m/2 -> m
+            N::intt(z),fill(z.begin(),z.begin()+m/2,0);
+            N::ntt(z);
+            for(int i=0;i<m;i++)z[i]*=-G[i];
+            N::intt(z),g.insert(g.end(),z.begin()+m/2,z.end());
+            G=g,G.resize(2*m),N::ntt(G);
+            x.resize(m),N::ntt(x); // x = f*h' - f'
+            for(int i=0;i<m;i++)x[i]*=F[i];
+            N::intt(x),x-=f.diff(),x.resize(2*m);
+            for(int i=0;i<m-1;i++)x[m+i]=x[i],x[i]=0;
+            N::ntt(x); // x = h - int(h' + g*(f'-f*h'))
+            for(int i=0;i<2*m;i++)x[i]*=G[i];
+            N::intt(x),x.pop_back(),x=x.integral()+pre(2*m);
+            fill(x.begin(),x.begin()+m,0),N::ntt(x);
+            for(int i=0;i<2*m;i++)x[i]*=F[i];
+            N::intt(x),f.insert(f.end(),x.begin()+m,x.end());
         }
-        return res.pre(deg);
+        return f.pre(deg);
+    }
+    // {} if no sqrt. Q <- (Q + P/Q)/2 on P = f / x^i.
+    FPS sqrt(int deg=-1)const{
+        if(deg==-1)deg=this->size();
+        int i=0;
+        while(i<deg&&i<this->size()&&(*this)[i]==mint(0))i++;
+        if(i>=deg)return FPS(deg);
+        ll r=mod_sqrt((*this)[i].val(),mint::get_mod());
+        if(i%2||r<0)return {};
+        int d=deg-i/2;
+        FPS p=(*this>>i).pre(d),q{mint(r)};
+        mint h=mint(2).inv();
+        for(int m=1;m<d;m*=2)
+            q=(q+p.pre(2*m)*q.inv(2*m)).pre(2*m)*h;
+        return q.pre(d)<<(i/2);
     }
     FPS pow(ll k,int deg=-1)const{
         const int n=this->size();
@@ -146,10 +194,10 @@ struct FormalPowerSeries:vector<mint>{
         for(int i=0;i<n;i++){
             if(__int128_t(i)*k>=deg)return FPS(deg,mint(0));
             if((*this)[i]==mint(0))continue;
-            mint rev=mint(1)/(*this)[i];
-            FPS res=(((*this*rev)>>i).log(deg)*k).exp(deg);
-            res=((res*binpow((*this)[i],k))<<(i*k)).pre(deg);
-            return res;
+            int d=deg-i*k; // only d terms survive the shift
+            mint c=(*this)[i];
+            FPS res=((*this>>i).pre(d)*c.inv()).log(d);
+            return ((res*k).exp(d)*binpow(c,k))<<(i*k);
         }
         return FPS(deg,mint(0));
     }

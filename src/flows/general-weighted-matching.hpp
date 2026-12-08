@@ -20,9 +20,12 @@ int match[N*2],slack[N*2],st[N*2],pa[N*2];
 int flo_from[N*2][N+1],S[N*2],vis[N*2];
 vector<int> flo[N*2];
 queue<int> q;
-int e_delta(const Edge &e){return lab[e.u]+lab[e.v]-g[e.u][e.v].w*2;}
+int e_delta(const Edge &e){
+  return lab[e.u]+lab[e.v]-g[e.u][e.v].w*2;
+}
 void update_slack(int u,int x){
-  if(!slack[x]||e_delta(g[u][x])<e_delta(g[slack[x]][x]))slack[x]=u;
+  if(!slack[x]||e_delta(g[u][x])<e_delta(g[slack[x]][x]))
+    slack[x]=u;
 }
 void set_slack(int x){
   slack[x]=0;
@@ -94,7 +97,8 @@ void expand_blossom(int b){
     slack[xs]=0,set_slack(xns);q_push(xns);
   }
   S[xr]=1,pa[xr]=pa[b];
-  for(int i=pr+1;i<SZ(flo[b]);i++)S[flo[b][i]]=-1,set_slack(flo[b][i]);
+  for(int i=pr+1;i<SZ(flo[b]);i++)
+    S[flo[b][i]]=-1,set_slack(flo[b][i]);
   st[b]=0;
 }
 bool on_found_edge(const Edge &e){
@@ -114,18 +118,22 @@ bool matching(){
   for(int i=1;i<=n_x;i++)S[i]=-1;
   for(int i=1;i<=n_x;i++)slack[i]=-0;
   q=queue<int>();
-  for(int x=1;x<=n_x;x++)if(st[x]==x&&!match[x])pa[x]=S[x]=0,q_push(x);
+  for(int x=1;x<=n_x;x++)
+    if(st[x]==x&&!match[x])pa[x]=S[x]=0,q_push(x);
   if(q.empty())return false;
   while(true){
     while(!q.empty()){
       int u=q.front();q.pop();if(S[st[u]]==1)continue;
       for(int v=1;v<=n;v++)if(g[u][v].w>0&&st[u]!=st[v]){
-        if(e_delta(g[u][v])==0){if(on_found_edge(g[u][v]))return true;}
+        if(e_delta(g[u][v])==0){
+          if(on_found_edge(g[u][v]))return true;
+        }
         else update_slack(u,st[v]);
       }
     }
     int d=INF;
-    for(int b=n+1;b<=n_x;b++)if(st[b]==b&&S[b]==1)d=min(d,lab[b]/2);
+    for(int b=n+1;b<=n_x;b++)
+      if(st[b]==b&&S[b]==1)d=min(d,lab[b]/2);
     for(int x=1;x<=n_x;x++)if(st[x]==x&&slack[x]){
       if(S[x]==-1)d=min(d,e_delta(g[slack[x]][x]));
       else if(S[x]==0)d=min(d,e_delta(g[slack[x]][x])/2);
@@ -140,7 +148,8 @@ bool matching(){
     }
     q=queue<int>();
     for(int x=1;x<=n_x;x++)
-      if(st[x]==x&&slack[x]&&st[slack[x]]!=x&&e_delta(g[slack[x]][x])==0)
+      if(st[x]==x&&slack[x]&&st[slack[x]]!=x&&
+        e_delta(g[slack[x]][x])==0)
         if(on_found_edge(g[slack[x]][x]))return true;
     for(int b=n+1;b<=n_x;b++)
       if(st[b]==b&&S[b]==1&&lab[b]==0)expand_blossom(b);
@@ -155,7 +164,8 @@ pair<long long,int> solve(){
     flo_from[u][v]=u==v?u:0,w_max=max(w_max,g[u][v].w);
   for(int u=1;u<=n;u++)lab[u]=w_max;
   while(matching())++n_matches;
-  for(int u=1;u<=n;u++)if(match[u]&&match[u]<u)tot_weight+=g[u][match[u]].w;
+  for(int u=1;u<=n;u++)if(match[u]&&match[u]<u)
+    tot_weight+=g[u][match[u]].w;
   return make_pair(tot_weight,n_matches);
 }
 void add_edge(int u,int v,int w){
@@ -164,7 +174,8 @@ void add_edge(int u,int v,int w){
 }
 void init(int _n){
   n=_n;
-  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++)g[u][v]=Edge(u,v,0);
+  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++)
+    g[u][v]=Edge(u,v,0);
 }
 
 };

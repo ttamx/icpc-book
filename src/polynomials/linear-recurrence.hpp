@@ -15,24 +15,21 @@ template<class mint>
 mint linear_recurrence(const vector<mint> &a,
     const vector<mint> &c,ll k){
     if(k<SZ(a))return a[k];
-    int L=SZ(c),n=2,h;
+    int L=SZ(c),n=2;
     if(!L)return 0;
     while(n<=2*L)n*=2;
-    h=n/2;
     vector<mint> P(n),Q(n),A(n),B(n);
     Q[0]=1;
     for(int i=0;i<L;i++)Q[i+1]=-c[i];
     auto t=NTT<mint>::conv(vector<mint>(a.begin(),
         a.begin()+L),vector<mint>(Q.begin(),Q.begin()+L+1));
     copy(t.begin(),t.begin()+L,P.begin());
-    mint iv=mint(n).inv();
     for(;k;k>>=1){
         NTT<mint>::ntt(P),NTT<mint>::ntt(Q);
-        for(int i=0;i<n;i++){ // Q(-x) <-> index i^h
-            A[-i&(n-1)]=P[i]*Q[i^h]*iv;
-            B[-i&(n-1)]=Q[i]*Q[i^h]*iv;
+        for(int i=0;i<n;i++){ // Q(-x) <-> i^1 (bit-reversed)
+            A[i]=P[i]*Q[i^1],B[i]=Q[i]*Q[i^1];
         }
-        NTT<mint>::ntt(A),NTT<mint>::ntt(B);
+        NTT<mint>::intt(A),NTT<mint>::intt(B);
         fill(ALL(P),0),fill(ALL(Q),0);
         for(int i=0;i<L;i++)P[i]=A[2*i+(k&1)];
         for(int i=0;i<=L;i++)Q[i]=B[2*i];

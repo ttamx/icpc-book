@@ -17,7 +17,8 @@ struct BinaryOptimization{
     int n,s,t,buf;
     T base;
     map<pair<int,int>,T> edges;
-    BinaryOptimization(int _n):n(_n),s(n),t(n+1),buf(n+2),base(0){}
+    BinaryOptimization(int _n)
+        :n(_n),s(n),t(n+1),buf(n+2),base(0){}
     void add_edge(int u,int v,T w){
         assert(w>=0);
         if(u==v||w==0)return;
@@ -53,7 +54,8 @@ struct BinaryOptimization{
         if(!minimize)x00=-x00,x01=-x01,x10=-x10,x11=-x11;
         _add2(i,j,x00,x01,x10,x11);
     }
-    void _add3(int i,int j,int k,T a,T b,T c,T d,T e,T f,T g,T h){
+    void _add3(int i,int j,int k,T a,T b,T c,T d,
+        T e,T f,T g,T h){
         T p=a+d+f+g-b-c-e-h;
         if(p>=0){
             add0(a);
@@ -85,8 +87,10 @@ struct BinaryOptimization{
             add_edge(u,k,-p);
         }
     }
-    void add3(int i,int j,int k,T x000,T x001,T x010,T x011,T x100,T x101,T x110,T x111){
-        assert(i!=j&&j!=k&&k!=i&&0<=i&&i<n&&0<=j&&j<n&&0<=k&&k<n);
+    void add3(int i,int j,int k,T x000,T x001,T x010,
+        T x011,T x100,T x101,T x110,T x111){
+        assert(i!=j&&j!=k&&k!=i);
+        assert(0<=i&&i<n&&0<=j&&j<n&&0<=k&&k<n);
         if(!minimize){
             x000=-x000,x001=-x001,x010=-x010,x011=-x011;
             x100=-x100,x101=-x101,x110=-x110,x111=-x111;

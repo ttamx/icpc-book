@@ -46,7 +46,9 @@ template<class T,class U>
 T SUM(const U &a){return accumulate(ALL(a),T{});}
 
 template<class T>
-using ordered_set = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;
+using ordered_set = tree<T,null_type,less<T>,rb_tree_tag,
+    tree_order_statistics_node_update>;
 
-mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
-mt19937_64 rng64(chrono::steady_clock::now().time_since_epoch().count());
+ll seed=chrono::steady_clock::now().time_since_epoch().count();
+mt19937 rng(seed);
+mt19937_64 rng64(seed);
