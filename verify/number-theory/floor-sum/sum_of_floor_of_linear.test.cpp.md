@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/number-theory/floor-sum.hpp
     title: src/number-theory/floor-sum.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_floor_of_linear
@@ -35,13 +35,13 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/number-theory/floor-sum.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2024-09-21\n * Description: Floor sum\
-    \ function.\n *  $f(a, b, c, n) = \\sum_{x=0}^n \\lfloor \\frac{ax+b}{c} \\rfloor$\n\
-    \ *  becareful when a,b,c are negetive (use custom floor division and mod instead)\n\
-    \ * Time: $O(\\log a)$\n */\n\nll floor_sum(ll a,ll b,ll c,ll n){\n    ll res=n*(n+1)/2*(a/c)+(n+1)*(b/c);\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/number-theory/floor-sum.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Date: 2024-09-21\n * Description: Floor sum function.\n\
+    \ *  $f(a, b, c, n) = \\sum_{x=0}^n \\lfloor \\frac{ax+b}{c} \\rfloor$\n *  becareful\
+    \ when a,b,c are negetive (use custom floor division and mod instead)\n * Time:\
+    \ $O(\\log a)$\n */\n\nll floor_sum(ll a,ll b,ll c,ll n){\n    ll res=n*(n+1)/2*(a/c)+(n+1)*(b/c);\n\
     \    a%=c,b%=c;\n    if(a==0)return res;\n    ll m=(a*n+b)/c;\n    return res+n*m-floor_sum(c,c-b-1,a,m-1);\n\
     }\n#line 4 \"verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp\"\n\
     \nint main(){\n    cin.tie(nullptr)->sync_with_stdio(false);\n    int t;\n   \
@@ -58,8 +58,8 @@ data:
   isVerificationFile: true
   path: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 23:15:31+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
 layout: document

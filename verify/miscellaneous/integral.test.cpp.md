@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/miscellaneous/integrate.hpp
     title: src/miscellaneous/integrate.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/aplusb
@@ -34,11 +34,11 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/miscellaneous/integrate.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2025-07-19\n * Description: find definite\
-    \ integral with Simpson's method, error proportional to $dx^4$.\n */\n\ntemplate<class\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/miscellaneous/integrate.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Date: 2025-07-19\n * Description: find definite integral\
+    \ with Simpson's method, error proportional to $dx^4$.\n */\n\ntemplate<class\
     \ F>\ndb quad(db a,db b,const F &f,int n){\n    db res=0;\n    db dx=(b-a)/n;\n\
     \    db fl=0,fr=f(a);\n    for(int i=0;i<n;i++){\n        db l=a+dx*i,r=l+dx;\n\
     \        fl=fr,fr=f(r);\n        db fm=f((l+r)/2);\n        res+=fl+4*fm+fr;\n\
@@ -63,8 +63,8 @@ data:
   isVerificationFile: true
   path: verify/miscellaneous/integral.test.cpp
   requiredBy: []
-  timestamp: '2026-10-04 01:15:02+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/miscellaneous/integral.test.cpp
 layout: document

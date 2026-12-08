@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/number-theory/discrete-log.hpp
     title: src/number-theory/discrete-log.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/discrete_logarithm_mod
@@ -35,18 +35,17 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/number-theory/discrete-log.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: Baby-step giant-step. Returns the\
-    \ smallest\n *  $x \\ge 0$ such that $a^x \\equiv b \\pmod m$, or $-1$ if none.\n\
-    \ *  Works for any $m \\ge 1$ (non-coprime $a,m$ allowed).\n *  Assumes $m^2$\
-    \ fits in \\texttt{ll}.\n * Usage: discrete_log(2,3,5); // 3\n * Time: $O(\\sqrt\
-    \ m)$\n */\n\nll discrete_log(ll a,ll b,ll m){\n    a%=m,b%=m;\n    ll k=1,add=0,g;\n\
-    \    while((g=gcd(a,m))>1){\n        if(b==k)return add;\n        if(b%g)return\
-    \ -1;\n        b/=g,m/=g,add++,k=k*a/g%m;\n    }\n    ll n=sqrtl(m)+1,an=1;\n\
-    \    for(int i=0;i<n;i++)an=an*a%m;\n    unordered_map<ll,ll> vals;\n    for(ll\
-    \ q=0,cur=b;q<=n;q++)vals[cur]=q,cur=cur*a%m;\n    for(ll p=1,cur=k;p<=n;p++){\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/number-theory/discrete-log.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Description: Baby-step giant-step. Returns the smallest\n\
+    \ *  $x \\ge 0$ such that $a^x \\equiv b \\pmod m$, or $-1$ if none.\n *  Works\
+    \ for any $m \\ge 1$ (non-coprime $a,m$ allowed).\n *  Assumes $m^2$ fits in \\\
+    texttt{ll}.\n * Usage: discrete_log(2,3,5); // 3\n * Time: $O(\\sqrt m)$\n */\n\
+    \nll discrete_log(ll a,ll b,ll m){\n    a%=m,b%=m;\n    ll k=1,add=0,g;\n    while((g=gcd(a,m))>1){\n\
+    \        if(b==k)return add;\n        if(b%g)return -1;\n        b/=g,m/=g,add++,k=k*a/g%m;\n\
+    \    }\n    ll n=sqrtl(m)+1,an=1;\n    for(int i=0;i<n;i++)an=an*a%m;\n    unordered_map<ll,ll>\
+    \ vals;\n    for(ll q=0,cur=b;q<=n;q++)vals[cur]=q,cur=cur*a%m;\n    for(ll p=1,cur=k;p<=n;p++){\n\
     \        cur=cur*an%m;\n        if(vals.count(cur))return n*p-vals[cur]+add;\n\
     \    }\n    return -1;\n}\n#line 4 \"verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp\"\
     \n\nint main(){\n    cin.tie(nullptr)->sync_with_stdio(false);\n    int t;\n \
@@ -63,8 +62,8 @@ data:
   isVerificationFile: true
   path: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
   requiredBy: []
-  timestamp: '2026-10-04 00:49:42+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
 layout: document

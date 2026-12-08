@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/convolution/max-plus-convolution/min_plus_convolution_convex_arbitrary.test.cpp
+    title: verify/convolution/max-plus-convolution/min_plus_convolution_convex_arbitrary.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/convolution/max-plus-convolution.hpp\"\n\n/**\n * Author:\
@@ -63,8 +66,9 @@ data:
   path: src/convolution/max-plus-convolution.hpp
   requiredBy: []
   timestamp: '2026-10-04 01:45:10+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/convolution/max-plus-convolution/min_plus_convolution_convex_arbitrary.test.cpp
 documentation_of: src/convolution/max-plus-convolution.hpp
 layout: document
 redirect_from:

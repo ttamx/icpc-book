@@ -1,14 +1,56 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':x:'
+    path: src/polynomials/formal-power-series.hpp
+    title: src/polynomials/formal-power-series.hpp
+  - icon: ':x:'
+    path: src/polynomials/multipoint-evaluation.hpp
+    title: src/polynomials/multipoint-evaluation.hpp
+  - icon: ':x:'
+    path: src/polynomials/polynomial-interpolation.hpp
+    title: src/polynomials/polynomial-interpolation.hpp
+  - icon: ':x:'
+    path: src/polynomials/subproduct-tree.hpp
+    title: src/polynomials/subproduct-tree.hpp
+  - icon: ':warning:'
+    path: src/polynomials/sum-of-powers.hpp
+    title: src/polynomials/sum-of-powers.hpp
+  - icon: ':x:'
+    path: src/polynomials/taylor-shift.hpp
+    title: src/polynomials/taylor-shift.hpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/number-theory/mod-sqrt/sqrt_mod.test.cpp
     title: verify/number-theory/mod-sqrt/sqrt_mod.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+    title: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+    title: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
+    title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/mod-sqrt.hpp\"\n\n/**\n * Author: Teetat\
@@ -38,11 +80,25 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: src/number-theory/mod-sqrt.hpp
-  requiredBy: []
+  requiredBy:
+  - src/polynomials/subproduct-tree.hpp
+  - src/polynomials/multipoint-evaluation.hpp
+  - src/polynomials/taylor-shift.hpp
+  - src/polynomials/formal-power-series.hpp
+  - src/polynomials/polynomial-interpolation.hpp
+  - src/polynomials/sum-of-powers.hpp
   timestamp: '2026-10-04 00:49:42+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/number-theory/mod-sqrt/sqrt_mod.test.cpp
+  - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
+  - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
 documentation_of: src/number-theory/mod-sqrt.hpp
 layout: document
 redirect_from:

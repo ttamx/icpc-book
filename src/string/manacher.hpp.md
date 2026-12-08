@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/string/manacher/enumerate_palindromes.test.cpp
     title: verify/string/manacher/enumerate_palindromes.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/string/manacher.hpp\"\n\n/**\n * Author: Teetat T.\n\
@@ -33,7 +33,7 @@ data:
   path: src/string/manacher.hpp
   requiredBy: []
   timestamp: '2025-07-19 13:39:45+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/string/manacher/enumerate_palindromes.test.cpp
 documentation_of: src/string/manacher.hpp

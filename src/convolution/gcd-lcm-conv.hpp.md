@@ -2,10 +2,16 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
+    title: verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
+    title: verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/convolution/gcd-lcm-conv.hpp\"\n\n/**\n * Author: Teetat\
@@ -47,8 +53,10 @@ data:
   path: src/convolution/gcd-lcm-conv.hpp
   requiredBy: []
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
+  - verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
 documentation_of: src/convolution/gcd-lcm-conv.hpp
 layout: document
 redirect_from:

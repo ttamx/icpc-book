@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/data-structures/treap.hpp
     title: src/data-structures/treap.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
     title: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/data-structures/treap.hpp\"\n\n/**\n * Author: Teetat\
@@ -110,7 +110,7 @@ data:
   path: src/tree/euler-tour-tree.hpp
   requiredBy: []
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
 documentation_of: src/tree/euler-tour-tree.hpp

@@ -15,13 +15,13 @@ data:
   attributes:
     links:
     - https://gist.github.com/msg555/4963794
-  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
+  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
+    \  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
     , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
+    \ \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
     \ src/geometry/3dHull.h: line 11: #pragma once found in a non-first line\n"
@@ -39,18 +39,19 @@ data:
     \t\tF f{q,i,j,k};\n\t\tE(a,b).ins(k);E(a,c).ins(j);E(b,c).ins(i);\n\t\tFS.push_back(f);\n\
     \t};\n\tfor(int i=0;i<4;i++)for(int j=i+1;j<4;j++)\n\t\tfor(int k=j+1;k<4;k++)mf(i,j,k,6-i-j-k);\n\
     \tfor(int i=4;i<SZ(A);i++){\n\t\tfor(int j=0;j<SZ(FS);j++){\n\t\t\tF f=FS[j];\n\
-    \t\t\tif(f.q.dot(A[i])>f.q.dot(A[f.a])){\n\t\t\t\tE(a,b).rem(f.c);E(a,c).rem(f.b);E(b,c).rem(f.a);\n\
-    \t\t\t\tswap(FS[j--],FS.back());FS.pop_back();\n\t\t\t}\n\t\t}\n\t\tint nw=SZ(FS);\n\
-    \t\tfor(int j=0;j<nw;j++){\n\t\t\tF f=FS[j];\n#define C(a,b,c) if(E(a,b).cnt()!=2)mf(f.a,f.b,i,f.c);\n\
-    \t\t\tC(a,b,c);C(a,c,b);C(b,c,a);\n\t\t}\n\t}\n\tfor(F& it:FS)if((A[it.b]-A[it.a]).cross(\n\
-    \t\tA[it.c]-A[it.a]).dot(it.q)<=0)swap(it.c,it.b);\n\treturn FS;\n}\n"
+    \t\t\tif(f.q.dot(A[i])>f.q.dot(A[f.a])){\n\t\t\t\tE(a,b).rem(f.c);E(a,c).rem(f.b);\n\
+    \t\t\t\tE(b,c).rem(f.a);\n\t\t\t\tswap(FS[j--],FS.back());FS.pop_back();\n\t\t\
+    \t}\n\t\t}\n\t\tint nw=SZ(FS);\n\t\tfor(int j=0;j<nw;j++){\n\t\t\tF f=FS[j];\n\
+    #define C(a,b,c) if(E(a,b).cnt()!=2)mf(f.a,f.b,i,f.c);\n\t\t\tC(a,b,c);C(a,c,b);C(b,c,a);\n\
+    \t\t}\n\t}\n\tfor(F& it:FS)if((A[it.b]-A[it.a]).cross(\n\t\tA[it.c]-A[it.a]).dot(it.q)<=0)swap(it.c,it.b);\n\
+    \treturn FS;\n}\n"
   dependsOn:
   - src/geometry/Point3D.h
   isVerificationFile: false
   path: src/geometry/3dHull.h
   requiredBy:
   - src/geometry/DelaunayTriangulation.h
-  timestamp: '2026-10-26 18:23:08+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: src/geometry/3dHull.h

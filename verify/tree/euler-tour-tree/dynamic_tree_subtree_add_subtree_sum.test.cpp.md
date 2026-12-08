@@ -4,17 +4,17 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/data-structures/treap.hpp
     title: src/data-structures/treap.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/tree/euler-tour-tree.hpp
     title: src/tree/euler-tour-tree.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum
@@ -38,15 +38,15 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/data-structures/treap.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: Treap (1-indexed, 0 = null) with\
-    \ lazy reverse and\n * lazy add (T needs +, T*int, ==). Weight-0 nodes take a\
-    \ position but\n * no value. root/pos use parent pointers (not with P or pending\
-    \ rev).\n * N about $2\\ln n$ per op if P.\n */\n\ntemplate<int N,class T,bool\
-    \ P=false>\nstruct Treap{\n    struct Node{int l,r,p,sz,w,c;bool rev;T val,sum,lz;}\
-    \ t[N];\n    int cnt=0;\n    int make(T v,int w=1){\n        t[++cnt]={0,0,0,1,w,w,0,v,w?v:T(),T()};return\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/data-structures/treap.hpp\"\n\n/**\n *\
+    \ Author: Teetat T.\n * Description: Treap (1-indexed, 0 = null) with lazy reverse\
+    \ and\n * lazy add (T needs +, T*int, ==). Weight-0 nodes take a position but\n\
+    \ * no value. root/pos use parent pointers (not with P or pending rev).\n * N\
+    \ about $2\\ln n$ per op if P.\n */\n\ntemplate<int N,class T,bool P=false>\n\
+    struct Treap{\n    struct Node{int l,r,p,sz,w,c;bool rev;T val,sum,lz;} t[N];\n\
+    \    int cnt=0;\n    int make(T v,int w=1){\n        t[++cnt]={0,0,0,1,w,w,0,v,w?v:T(),T()};return\
     \ cnt;}\n    int cp(int u){ // clone before writing (persistent only)\n      \
     \  if(!P||!u)return u;\n        t[++cnt]=t[u];\n        return cnt;\n    }\n \
     \   void pull(int u){\n        auto &[l,r,p,sz,w,c,rev,val,sum,lz]=t[u];\n   \
@@ -128,8 +128,8 @@ data:
   isVerificationFile: true
   path: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
   requiredBy: []
-  timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/tree/euler-tour-tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
 layout: document

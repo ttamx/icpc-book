@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: src/flows/dinic.hpp
     title: src/flows/dinic.hpp
   _extendedRequiredBy: []
@@ -62,14 +62,15 @@ data:
     \        }\n    }\n    void add1(int i,vector<T> cost){\n        assert(0<=i&&i<n&&(int)cost.size()==ks[i]);\n\
     \        if(!minimize)for(auto &x:cost)x=-x;\n        _add1(i,cost);\n    }\n\
     \    void _add2(int i,int j,vector<vector<T>> cost){\n        int h=ks[i],w=ks[j];\n\
-    \        _add1(j,cost[0]);\n        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)cost[x][y]-=cost[0][y];\n\
-    \        vector<T> a(h);\n        for(int x=0;x<h;x++)a[x]=cost[x][w-1];\n   \
-    \     _add1(i,a);\n        for(int x=0;x<h;x++)for(int y=0;y<w;y++)cost[x][y]-=a[x];\n\
-    \        for(int x=1;x<h;x++){\n            for(int y=0;y<w-1;y++){\n        \
-    \        T w=cost[x][y]+cost[x-1][y+1]-cost[x-1][y]-cost[x][y+1];\n          \
-    \      assert(w>=0); // monge\n                add_edge(id[i][x],id[j][y+1],w);\n\
-    \            }\n        }\n    }\n    void add2(int i,int j,vector<vector<T>>\
-    \ cost){\n        assert(0<=i&&i<n&&0<=j&&j<n&&i!=j);\n        assert((int)cost.size()==ks[i]);\n\
+    \        _add1(j,cost[0]);\n        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)\n\
+    \            cost[x][y]-=cost[0][y];\n        vector<T> a(h);\n        for(int\
+    \ x=0;x<h;x++)a[x]=cost[x][w-1];\n        _add1(i,a);\n        for(int x=0;x<h;x++)for(int\
+    \ y=0;y<w;y++)\n            cost[x][y]-=a[x];\n        for(int x=1;x<h;x++){\n\
+    \            for(int y=0;y<w-1;y++){\n                T w=cost[x][y]+cost[x-1][y+1]\n\
+    \                    -cost[x-1][y]-cost[x][y+1];\n                assert(w>=0);\
+    \ // monge\n                add_edge(id[i][x],id[j][y+1],w);\n            }\n\
+    \        }\n    }\n    void add2(int i,int j,vector<vector<T>> cost){\n      \
+    \  assert(0<=i&&i<n&&0<=j&&j<n&&i!=j);\n        assert((int)cost.size()==ks[i]);\n\
     \        for(auto &v:cost)assert((int)v.size()==ks[j]);\n        if(!minimize)for(auto\
     \ &v:cost)for(auto &x:v)x=-x;\n        _add2(i,j,cost);\n    }\n    pair<T,vector<int>>\
     \ solve(){\n        Dinic<T> dinic(buf,s,t);\n        for(auto &[p,w]:edges){\n\
@@ -103,14 +104,15 @@ data:
     \        }\n    }\n    void add1(int i,vector<T> cost){\n        assert(0<=i&&i<n&&(int)cost.size()==ks[i]);\n\
     \        if(!minimize)for(auto &x:cost)x=-x;\n        _add1(i,cost);\n    }\n\
     \    void _add2(int i,int j,vector<vector<T>> cost){\n        int h=ks[i],w=ks[j];\n\
-    \        _add1(j,cost[0]);\n        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)cost[x][y]-=cost[0][y];\n\
-    \        vector<T> a(h);\n        for(int x=0;x<h;x++)a[x]=cost[x][w-1];\n   \
-    \     _add1(i,a);\n        for(int x=0;x<h;x++)for(int y=0;y<w;y++)cost[x][y]-=a[x];\n\
-    \        for(int x=1;x<h;x++){\n            for(int y=0;y<w-1;y++){\n        \
-    \        T w=cost[x][y]+cost[x-1][y+1]-cost[x-1][y]-cost[x][y+1];\n          \
-    \      assert(w>=0); // monge\n                add_edge(id[i][x],id[j][y+1],w);\n\
-    \            }\n        }\n    }\n    void add2(int i,int j,vector<vector<T>>\
-    \ cost){\n        assert(0<=i&&i<n&&0<=j&&j<n&&i!=j);\n        assert((int)cost.size()==ks[i]);\n\
+    \        _add1(j,cost[0]);\n        for(int x=h-1;x>=0;x--)for(int y=0;y<w;y++)\n\
+    \            cost[x][y]-=cost[0][y];\n        vector<T> a(h);\n        for(int\
+    \ x=0;x<h;x++)a[x]=cost[x][w-1];\n        _add1(i,a);\n        for(int x=0;x<h;x++)for(int\
+    \ y=0;y<w;y++)\n            cost[x][y]-=a[x];\n        for(int x=1;x<h;x++){\n\
+    \            for(int y=0;y<w-1;y++){\n                T w=cost[x][y]+cost[x-1][y+1]\n\
+    \                    -cost[x-1][y]-cost[x][y+1];\n                assert(w>=0);\
+    \ // monge\n                add_edge(id[i][x],id[j][y+1],w);\n            }\n\
+    \        }\n    }\n    void add2(int i,int j,vector<vector<T>> cost){\n      \
+    \  assert(0<=i&&i<n&&0<=j&&j<n&&i!=j);\n        assert((int)cost.size()==ks[i]);\n\
     \        for(auto &v:cost)assert((int)v.size()==ks[j]);\n        if(!minimize)for(auto\
     \ &v:cost)for(auto &x:v)x=-x;\n        _add2(i,j,cost);\n    }\n    pair<T,vector<int>>\
     \ solve(){\n        Dinic<T> dinic(buf,s,t);\n        for(auto &[p,w]:edges){\n\
@@ -124,7 +126,7 @@ data:
   isVerificationFile: false
   path: src/flows/k-ary-optimization.hpp
   requiredBy: []
-  timestamp: '2026-10-04 01:45:10+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: src/flows/k-ary-optimization.hpp

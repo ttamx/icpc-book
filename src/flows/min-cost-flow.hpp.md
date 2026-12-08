@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/flows/min-cost-flow/min_cost_flow.test.cpp
+    title: verify/flows/min-cost-flow/min_cost_flow.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/flows/min-cost-flow.hpp\"\n\n/**\n * Author: Teetat\
@@ -66,8 +69,9 @@ data:
   path: src/flows/min-cost-flow.hpp
   requiredBy: []
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/flows/min-cost-flow/min_cost_flow.test.cpp
 documentation_of: src/flows/min-cost-flow.hpp
 layout: document
 redirect_from:

@@ -35,9 +35,9 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/data-structures/segment-tree-beats.hpp\"\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/data-structures/segment-tree-beats.hpp\"\
     \n\n/**\n * Author: Teetat T.\n * Date: 2025-07-18\n * Description: Segment Tree\
     \ Beats. Supports range chmin, range\n * chmax, range add and range sum on 0-indexed\
     \ inclusive $[l,r]$.\n * Construct with SegmentTreeBeats(n,f) where f(i) gives\
@@ -104,7 +104,7 @@ data:
   isVerificationFile: true
   path: verify/data-structures/segment-tree-beats/range_chmin_chmax_add_range_sum.test.cpp
   requiredBy: []
-  timestamp: '2026-10-04 01:45:10+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/data-structures/segment-tree-beats/range_chmin_chmax_add_range_sum.test.cpp

@@ -1,23 +1,23 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
   - icon: ':question:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
     title: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/binpow.hpp\"\n\n/**\n * Author: Teetat\
@@ -56,35 +56,42 @@ data:
     \ is;}\n    friend ostream &operator<<(ostream &os,const mint &o){return os<<o.x;}\n\
     };\nusing mint998 = ModInt<998244353,3>;\nusing mint107 = ModInt<1000000007>;\n\
     #line 4 \"src/polynomials/ntt.hpp\"\n\n/**\n * Author: Teetat T.\n * Description:\
-    \ Number Theoretic Transform\n * Time: $O(N \\log N)$\n */\n\n// For p < 2^30\
-    \ there is also e.g. 5 << 25, 7 << 26, 479 << 21\n// and 483 << 21 (same root\
-    \ = 62). The last two are > 10^9.\n\ntemplate<class mint>\nstruct NTT{\n\tusing\
-    \ vm = vector<mint>;\n\t\n\tstatic constexpr mint root=mint::get_root();\n   \
-    \ static_assert(root!=0);\n\n\tstatic void ntt(vm &a){\n\t\tint n=a.size(),L=31-__builtin_clz(n);\n\
-    \t\tvm rt(n);\n\t\trt[1]=1;\n\t\tfor(int k=2,s=2;k<n;k*=2,s++){\n\t\t\tmint z[]={1,binpow(root,mint::get_mod()>>s)};\n\
-    \t\t\tfor(int i=k;i<2*k;i++)rt[i]=rt[i/2]*z[i&1];\n\t\t}\n\t\tvector<int> rev(n);\n\
-    \t\tfor(int i=1;i<n;i++)rev[i]=(rev[i/2]|(i&1)<<L)/2;\n\t\tfor(int i=1;i<n;i++)if(i<rev[i])swap(a[i],a[rev[i]]);\n\
-    \t\tfor(int k=1;k<n;k*=2)for(int i=0;i<n;i+=2*k)for(int j=0;j<k;j++){\n\t\t\t\
-    mint z=rt[j+k]*a[i+j+k];\n\t\t\ta[i+j+k]=a[i+j]-z;\n\t\t\ta[i+j]+=z;\n\t\t}\n\t\
-    }\n\tstatic vm conv(const vm &a,const vm &b){\n\t\tif(a.empty()||b.empty())return\
-    \ {};\n\t\tint s=a.size()+b.size()-1,n=2;\n\t\twhile(n<s)n<<=1;\n\t\tmint inv=mint(n).inv();\n\
-    \t\tvm in1(a),in2(b),out(n);\n\t\tin1.resize(n),in2.resize(n);\n\t\tntt(in1),ntt(in2);\n\
-    \t\tfor(int i=0;i<n;i++)out[-i&(n-1)]=in1[i]*in2[i]*inv;\n\t\tntt(out);\n\t\t\
-    return vm(out.begin(),out.begin()+s);\n\t}\n\tvm operator()(const vm &a,const\
-    \ vm &b){\n\t\treturn conv(a,b);\n\t}\n};\n\n#line 3 \"src/polynomials/linear-recurrence.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: $k$-th term of $a_i = \\sum_{j=1}^{L}\
-    \ c_{j-1} a_{i-j}$\n * given $a_0, \\dots, a_{L-1}$ (Bostan-Mori, $a_k = [x^k]\
-    \ P/Q$).\n * Given only the first $2L$ terms $s$, combine with Berlekamp-Massey.\n\
-    \ * Usage: linear_recurrence<mint>({0,1},{1,1},10) // 55\n * linear_recurrence(s,berlekamp_massey(s),k)\n\
-    \ * Time: $O(L \\log L \\log k)$\n */\n\ntemplate<class mint>\nmint linear_recurrence(const\
-    \ vector<mint> &a,\n    const vector<mint> &c,ll k){\n    if(k<SZ(a))return a[k];\n\
-    \    int L=SZ(c),n=2,h;\n    if(!L)return 0;\n    while(n<=2*L)n*=2;\n    h=n/2;\n\
-    \    vector<mint> P(n),Q(n),A(n),B(n);\n    Q[0]=1;\n    for(int i=0;i<L;i++)Q[i+1]=-c[i];\n\
-    \    auto t=NTT<mint>::conv(vector<mint>(a.begin(),\n        a.begin()+L),vector<mint>(Q.begin(),Q.begin()+L+1));\n\
-    \    copy(t.begin(),t.begin()+L,P.begin());\n    mint iv=mint(n).inv();\n    for(;k;k>>=1){\n\
-    \        NTT<mint>::ntt(P),NTT<mint>::ntt(Q);\n        for(int i=0;i<n;i++){ //\
-    \ Q(-x) <-> index i^h\n            A[-i&(n-1)]=P[i]*Q[i^h]*iv;\n            B[-i&(n-1)]=Q[i]*Q[i^h]*iv;\n\
-    \        }\n        NTT<mint>::ntt(A),NTT<mint>::ntt(B);\n        fill(ALL(P),0),fill(ALL(Q),0);\n\
+    \ NTT. ntt: DIF, natural in, bit-reversed out. intt:\n * DIT, bit-reversed in,\
+    \ natural out, $/n$. In bit-reversed order\n * $x \\to -x$ is i\\^{}1 and the\
+    \ first half is the half-size ntt.\n * Time: $O(N \\log N)$\n */\n\n// For p <\
+    \ 2^30 there is also e.g. 5 << 25, 7 << 26, 479 << 21\n// and 483 << 21 (same\
+    \ root = 62). The last two are > 10^9.\n\ntemplate<class mint>\nstruct NTT{\n\t\
+    using vm = vector<mint>;\n\tstatic constexpr mint g=mint::get_root();\n\tstatic_assert(g!=0);\n\
+    \tstatic inline vm rt{0,1}; // rt[k+j] = w_{2k}^j\n\tstatic void prep(int n){\n\
+    \t\tfor(int k=SZ(rt);k<n;k*=2){\n\t\t\trt.resize(2*k);\n\t\t\tmint z[]={1,binpow(g,(mint::get_mod()-1)/(2*k))};\n\
+    \t\t\tfor(int i=k;i<2*k;i++)rt[i]=rt[i/2]*z[i&1];\n\t\t}\n\t}\n\tstatic void ntt(vm\
+    \ &a){\n\t\tint n=SZ(a);prep(n);\n\t\tfor(int k=n/2;k;k/=2)for(int i=0;i<n;i+=2*k)\n\
+    \t\t\tfor(int j=0;j<k;j++){\n\t\t\t\tmint &x=a[i+j],&y=a[i+j+k],z=x-y;\n\t\t\t\
+    \tx+=y,y=z*rt[j+k];\n\t\t\t}\n\t}\n\t// intt: copy ntt, flip the k loop to k=1;k<n;k*=2\
+    \ and\n\t// use the butterfly z=y*rt[j+k],y=x-z,x+=z; then the\n\t// reverse +\
+    \ scale lines below.\n\tstatic void intt(vm &a){\n\t\tint n=SZ(a);prep(n);\n\t\
+    \tfor(int k=1;k<n;k*=2)for(int i=0;i<n;i+=2*k)\n\t\t\tfor(int j=0;j<k;j++){\n\t\
+    \t\t\tmint &x=a[i+j],&y=a[i+j+k],z=y*rt[j+k];\n\t\t\t\ty=x-z,x+=z;\n\t\t\t}\n\t\
+    \treverse(a.begin()+1,a.end());\n\t\tmint iv=mint(n).inv();\n\t\tfor(auto &x:a)x*=iv;\n\
+    \t}\n\t// Natural order (normal ntt): after ntt(a), swap a[i] with\n\t// a[rev[i]]\
+    \ where rev[i]=(rev[i/2]|(i&1)<<L)/2, L=log2(n).\n\t// Same swap before intt if\
+    \ the input is in natural order.\n\tstatic vm conv(vm a,vm b){\n\t\tif(a.empty()||b.empty())return\
+    \ {};\n\t\tint s=SZ(a)+SZ(b)-1,n=1;\n\t\twhile(n<s)n*=2;\n\t\ta.resize(n),b.resize(n),ntt(a),ntt(b);\n\
+    \t\tfor(int i=0;i<n;i++)a[i]*=b[i];\n\t\tintt(a),a.resize(s);\n\t\treturn a;\n\
+    \t}\n\tvm operator()(const vm &a,const vm &b){return conv(a,b);}\n};\n#line 3\
+    \ \"src/polynomials/linear-recurrence.hpp\"\n\n/**\n * Author: Teetat T.\n * Description:\
+    \ $k$-th term of $a_i = \\sum_{j=1}^{L} c_{j-1} a_{i-j}$\n * given $a_0, \\dots,\
+    \ a_{L-1}$ (Bostan-Mori, $a_k = [x^k] P/Q$).\n * Given only the first $2L$ terms\
+    \ $s$, combine with Berlekamp-Massey.\n * Usage: linear_recurrence<mint>({0,1},{1,1},10)\
+    \ // 55\n * linear_recurrence(s,berlekamp_massey(s),k)\n * Time: $O(L \\log L\
+    \ \\log k)$\n */\n\ntemplate<class mint>\nmint linear_recurrence(const vector<mint>\
+    \ &a,\n    const vector<mint> &c,ll k){\n    if(k<SZ(a))return a[k];\n    int\
+    \ L=SZ(c),n=2;\n    if(!L)return 0;\n    while(n<=2*L)n*=2;\n    vector<mint>\
+    \ P(n),Q(n),A(n),B(n);\n    Q[0]=1;\n    for(int i=0;i<L;i++)Q[i+1]=-c[i];\n \
+    \   auto t=NTT<mint>::conv(vector<mint>(a.begin(),\n        a.begin()+L),vector<mint>(Q.begin(),Q.begin()+L+1));\n\
+    \    copy(t.begin(),t.begin()+L,P.begin());\n    for(;k;k>>=1){\n        NTT<mint>::ntt(P),NTT<mint>::ntt(Q);\n\
+    \        for(int i=0;i<n;i++){ // Q(-x) <-> i^1 (bit-reversed)\n            A[i]=P[i]*Q[i^1],B[i]=Q[i]*Q[i^1];\n\
+    \        }\n        NTT<mint>::intt(A),NTT<mint>::intt(B);\n        fill(ALL(P),0),fill(ALL(Q),0);\n\
     \        for(int i=0;i<L;i++)P[i]=A[2*i+(k&1)];\n        for(int i=0;i<=L;i++)Q[i]=B[2*i];\n\
     \    }\n    return P[0];\n}\n"
   code: "#pragma once\n#include \"src/polynomials/ntt.hpp\"\n\n/**\n * Author: Teetat\
@@ -94,13 +101,12 @@ data:
     \ // 55\n * linear_recurrence(s,berlekamp_massey(s),k)\n * Time: $O(L \\log L\
     \ \\log k)$\n */\n\ntemplate<class mint>\nmint linear_recurrence(const vector<mint>\
     \ &a,\n    const vector<mint> &c,ll k){\n    if(k<SZ(a))return a[k];\n    int\
-    \ L=SZ(c),n=2,h;\n    if(!L)return 0;\n    while(n<=2*L)n*=2;\n    h=n/2;\n  \
-    \  vector<mint> P(n),Q(n),A(n),B(n);\n    Q[0]=1;\n    for(int i=0;i<L;i++)Q[i+1]=-c[i];\n\
-    \    auto t=NTT<mint>::conv(vector<mint>(a.begin(),\n        a.begin()+L),vector<mint>(Q.begin(),Q.begin()+L+1));\n\
-    \    copy(t.begin(),t.begin()+L,P.begin());\n    mint iv=mint(n).inv();\n    for(;k;k>>=1){\n\
-    \        NTT<mint>::ntt(P),NTT<mint>::ntt(Q);\n        for(int i=0;i<n;i++){ //\
-    \ Q(-x) <-> index i^h\n            A[-i&(n-1)]=P[i]*Q[i^h]*iv;\n            B[-i&(n-1)]=Q[i]*Q[i^h]*iv;\n\
-    \        }\n        NTT<mint>::ntt(A),NTT<mint>::ntt(B);\n        fill(ALL(P),0),fill(ALL(Q),0);\n\
+    \ L=SZ(c),n=2;\n    if(!L)return 0;\n    while(n<=2*L)n*=2;\n    vector<mint>\
+    \ P(n),Q(n),A(n),B(n);\n    Q[0]=1;\n    for(int i=0;i<L;i++)Q[i+1]=-c[i];\n \
+    \   auto t=NTT<mint>::conv(vector<mint>(a.begin(),\n        a.begin()+L),vector<mint>(Q.begin(),Q.begin()+L+1));\n\
+    \    copy(t.begin(),t.begin()+L,P.begin());\n    for(;k;k>>=1){\n        NTT<mint>::ntt(P),NTT<mint>::ntt(Q);\n\
+    \        for(int i=0;i<n;i++){ // Q(-x) <-> i^1 (bit-reversed)\n            A[i]=P[i]*Q[i^1],B[i]=Q[i]*Q[i^1];\n\
+    \        }\n        NTT<mint>::intt(A),NTT<mint>::intt(B);\n        fill(ALL(P),0),fill(ALL(Q),0);\n\
     \        for(int i=0;i<L;i++)P[i]=A[2*i+(k&1)];\n        for(int i=0;i<=L;i++)Q[i]=B[2*i];\n\
     \    }\n    return P[0];\n}\n"
   dependsOn:
@@ -110,8 +116,8 @@ data:
   isVerificationFile: false
   path: src/polynomials/linear-recurrence.hpp
   requiredBy: []
-  timestamp: '2026-10-26 18:51:44+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
 documentation_of: src/polynomials/linear-recurrence.hpp

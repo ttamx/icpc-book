@@ -8,10 +8,13 @@ data:
   - icon: ':warning:'
     path: src/flows/k-ary-optimization.hpp
     title: src/flows/k-ary-optimization.hpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/flows/dinic/maximum_flow.test.cpp
+    title: verify/flows/dinic/maximum_flow.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/flows/dinic.hpp\"\n\n/**\n * Author: Teetat T.\n * Date:\
@@ -72,11 +75,12 @@ data:
   isVerificationFile: false
   path: src/flows/dinic.hpp
   requiredBy:
-  - src/flows/k-ary-optimization.hpp
   - src/flows/binary-optimization.hpp
+  - src/flows/k-ary-optimization.hpp
   timestamp: '2026-10-04 01:45:10+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/flows/dinic/maximum_flow.test.cpp
 documentation_of: src/flows/dinic.hpp
 layout: document
 redirect_from:

@@ -35,23 +35,23 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/flows/general-weighted-matching.hpp\"\
-    \n\n/**\n * Description: General weighted matching using blossom algorithm (1-indexed).\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/flows/general-weighted-matching.hpp\"\n\
+    \n/**\n * Description: General weighted matching using blossom algorithm (1-indexed).\n\
     \ * Time: O(|V|^3) \\text{(fast in practice)}\n */\n\ntemplate<int N>\nstruct\
     \ GeneralWeightedMatching{\nstatic const int INF=1e9+100;\nstruct Edge{\n  int\
     \ u,v,w;\n  Edge(){}\n  Edge(int u,int v,int w):u(u),v(v),w(w){}\n};\nint n,n_x;\n\
     Edge g[N*2][N*2];\nint lab[N*2];\nint match[N*2],slack[N*2],st[N*2],pa[N*2];\n\
     int flo_from[N*2][N+1],S[N*2],vis[N*2];\nvector<int> flo[N*2];\nqueue<int> q;\n\
-    int e_delta(const Edge &e){return lab[e.u]+lab[e.v]-g[e.u][e.v].w*2;}\nvoid update_slack(int\
-    \ u,int x){\n  if(!slack[x]||e_delta(g[u][x])<e_delta(g[slack[x]][x]))slack[x]=u;\n\
-    }\nvoid set_slack(int x){\n  slack[x]=0;\n  for(int u=1;u<=n;u++)\n    if(g[u][x].w>0&&st[u]!=x&&S[st[u]]==0)update_slack(u,x);\n\
-    }\nvoid q_push(int x){\n  if(x<=n)q.push(x);\n  else for(auto xs:flo[x])q_push(xs);\n\
-    }\nvoid set_st(int x,int b){\n  st[x]=b;\n  if(x>n)for(auto xs:flo[x])set_st(xs,b);\n\
-    }\nint get_pr(int b,int xr){\n  int pr=find(ALL(flo[b]),xr)-flo[b].begin();\n\
-    \  if(pr&1){reverse(1+ALL(flo[b]));return SZ(flo[b])-pr;}\n  return pr;\n}\nvoid\
-    \ set_match(int u,int v){\n  Edge e=g[u][v];match[u]=g[u][v].v;if(u<=n)return;\n\
+    int e_delta(const Edge &e){\n  return lab[e.u]+lab[e.v]-g[e.u][e.v].w*2;\n}\n\
+    void update_slack(int u,int x){\n  if(!slack[x]||e_delta(g[u][x])<e_delta(g[slack[x]][x]))\n\
+    \    slack[x]=u;\n}\nvoid set_slack(int x){\n  slack[x]=0;\n  for(int u=1;u<=n;u++)\n\
+    \    if(g[u][x].w>0&&st[u]!=x&&S[st[u]]==0)update_slack(u,x);\n}\nvoid q_push(int\
+    \ x){\n  if(x<=n)q.push(x);\n  else for(auto xs:flo[x])q_push(xs);\n}\nvoid set_st(int\
+    \ x,int b){\n  st[x]=b;\n  if(x>n)for(auto xs:flo[x])set_st(xs,b);\n}\nint get_pr(int\
+    \ b,int xr){\n  int pr=find(ALL(flo[b]),xr)-flo[b].begin();\n  if(pr&1){reverse(1+ALL(flo[b]));return\
+    \ SZ(flo[b])-pr;}\n  return pr;\n}\nvoid set_match(int u,int v){\n  Edge e=g[u][v];match[u]=g[u][v].v;if(u<=n)return;\n\
     \  int xr=flo_from[u][e.u],pr=get_pr(u,xr);\n  for(int i=0;i<pr;i++)set_match(flo[u][i],flo[u][i^1]);\n\
     \  set_match(xr,v);rotate(flo[u].begin(),pr+ALL(flo[u]));\n}\nvoid augment(int\
     \ u,int v){\n  while(true){\n    int xnv=st[match[u]];set_match(u,v);\n    if(!xnv)return;\n\
@@ -69,33 +69,35 @@ data:
     \  int xr=flo_from[b][g[b][pa[b]].u],pr=get_pr(b,xr);\n  for(int i=0;i<pr;i+=2){\n\
     \    int xs=flo[b][i],xns=flo[b][i+1];\n    pa[xs]=g[xns][xs].u;S[xs]=1;S[xns]=0;\n\
     \    slack[xs]=0,set_slack(xns);q_push(xns);\n  }\n  S[xr]=1,pa[xr]=pa[b];\n \
-    \ for(int i=pr+1;i<SZ(flo[b]);i++)S[flo[b][i]]=-1,set_slack(flo[b][i]);\n  st[b]=0;\n\
-    }\nbool on_found_edge(const Edge &e){\n  int u=st[e.u],v=st[e.v];\n  if(S[v]==-1){\n\
-    \    pa[v]=e.u;S[v]=1;\n    int nu=st[match[v]];\n    slack[v]=slack[nu]=S[nu]=0;q_push(nu);\n\
+    \ for(int i=pr+1;i<SZ(flo[b]);i++)\n    S[flo[b][i]]=-1,set_slack(flo[b][i]);\n\
+    \  st[b]=0;\n}\nbool on_found_edge(const Edge &e){\n  int u=st[e.u],v=st[e.v];\n\
+    \  if(S[v]==-1){\n    pa[v]=e.u;S[v]=1;\n    int nu=st[match[v]];\n    slack[v]=slack[nu]=S[nu]=0;q_push(nu);\n\
     \  }else if(S[v]==0){\n    int lca=get_lca(u,v);\n    if(!lca)return augment(u,v),augment(v,u),true;\n\
     \    add_blossom(u,lca,v);\n  }\n  return false;\n}\nbool matching(){\n  for(int\
     \ i=1;i<=n_x;i++)S[i]=-1;\n  for(int i=1;i<=n_x;i++)slack[i]=-0;\n  q=queue<int>();\n\
-    \  for(int x=1;x<=n_x;x++)if(st[x]==x&&!match[x])pa[x]=S[x]=0,q_push(x);\n  if(q.empty())return\
-    \ false;\n  while(true){\n    while(!q.empty()){\n      int u=q.front();q.pop();if(S[st[u]]==1)continue;\n\
-    \      for(int v=1;v<=n;v++)if(g[u][v].w>0&&st[u]!=st[v]){\n        if(e_delta(g[u][v])==0){if(on_found_edge(g[u][v]))return\
-    \ true;}\n        else update_slack(u,st[v]);\n      }\n    }\n    int d=INF;\n\
-    \    for(int b=n+1;b<=n_x;b++)if(st[b]==b&&S[b]==1)d=min(d,lab[b]/2);\n    for(int\
-    \ x=1;x<=n_x;x++)if(st[x]==x&&slack[x]){\n      if(S[x]==-1)d=min(d,e_delta(g[slack[x]][x]));\n\
+    \  for(int x=1;x<=n_x;x++)\n    if(st[x]==x&&!match[x])pa[x]=S[x]=0,q_push(x);\n\
+    \  if(q.empty())return false;\n  while(true){\n    while(!q.empty()){\n      int\
+    \ u=q.front();q.pop();if(S[st[u]]==1)continue;\n      for(int v=1;v<=n;v++)if(g[u][v].w>0&&st[u]!=st[v]){\n\
+    \        if(e_delta(g[u][v])==0){\n          if(on_found_edge(g[u][v]))return\
+    \ true;\n        }\n        else update_slack(u,st[v]);\n      }\n    }\n    int\
+    \ d=INF;\n    for(int b=n+1;b<=n_x;b++)\n      if(st[b]==b&&S[b]==1)d=min(d,lab[b]/2);\n\
+    \    for(int x=1;x<=n_x;x++)if(st[x]==x&&slack[x]){\n      if(S[x]==-1)d=min(d,e_delta(g[slack[x]][x]));\n\
     \      else if(S[x]==0)d=min(d,e_delta(g[slack[x]][x])/2);\n    }\n    for(int\
     \ u=1;u<=n;u++){\n      if(S[st[u]]==0){if(lab[u]<=d)return 0;lab[u]-=d;}\n  \
     \    else if(S[st[u]]==1)lab[u]+=d;\n    }\n    for(int b=n+1;b<=n_x;b++)if(st[b]==b){\n\
     \      if(S[st[b]]==0)lab[b]+=d*2;\n      else if(S[st[b]]==1)lab[b]-=d*2;\n \
-    \   }\n    q=queue<int>();\n    for(int x=1;x<=n_x;x++)\n      if(st[x]==x&&slack[x]&&st[slack[x]]!=x&&e_delta(g[slack[x]][x])==0)\n\
-    \        if(on_found_edge(g[slack[x]][x]))return true;\n    for(int b=n+1;b<=n_x;b++)\n\
-    \      if(st[b]==b&&S[b]==1&&lab[b]==0)expand_blossom(b);\n  }\n  return false;\n\
-    }\npair<long long,int> solve(){\n  for(int i=1;i<=n;i++)match[i]=0;\n  n_x=n;int\
-    \ n_matches=0,w_max=0;long long tot_weight=0;\n  for(int u=0;u<=n;u++)st[u]=u,flo[u].clear();\n\
+    \   }\n    q=queue<int>();\n    for(int x=1;x<=n_x;x++)\n      if(st[x]==x&&slack[x]&&st[slack[x]]!=x&&\n\
+    \        e_delta(g[slack[x]][x])==0)\n        if(on_found_edge(g[slack[x]][x]))return\
+    \ true;\n    for(int b=n+1;b<=n_x;b++)\n      if(st[b]==b&&S[b]==1&&lab[b]==0)expand_blossom(b);\n\
+    \  }\n  return false;\n}\npair<long long,int> solve(){\n  for(int i=1;i<=n;i++)match[i]=0;\n\
+    \  n_x=n;int n_matches=0,w_max=0;long long tot_weight=0;\n  for(int u=0;u<=n;u++)st[u]=u,flo[u].clear();\n\
     \  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++)\n    flo_from[u][v]=u==v?u:0,w_max=max(w_max,g[u][v].w);\n\
     \  for(int u=1;u<=n;u++)lab[u]=w_max;\n  while(matching())++n_matches;\n  for(int\
-    \ u=1;u<=n;u++)if(match[u]&&match[u]<u)tot_weight+=g[u][match[u]].w;\n  return\
-    \ make_pair(tot_weight,n_matches);\n}\nvoid add_edge(int u,int v,int w){\n  if(w<=g[u][v].w)return;\n\
-    \  g[u][v].w=g[v][u].w=w;\n}\nvoid init(int _n){\n  n=_n;\n  for(int u=1;u<=n;u++)for(int\
-    \ v=1;v<=n;v++)g[u][v]=Edge(u,v,0);\n}\n\n};\n#line 4 \"verify/flows/general-weighted-matching/general_weighted_matching.test.cpp\"\
+    \ u=1;u<=n;u++)if(match[u]&&match[u]<u)\n    tot_weight+=g[u][match[u]].w;\n \
+    \ return make_pair(tot_weight,n_matches);\n}\nvoid add_edge(int u,int v,int w){\n\
+    \  if(w<=g[u][v].w)return;\n  g[u][v].w=g[v][u].w=w;\n}\nvoid init(int _n){\n\
+    \  n=_n;\n  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++)\n    g[u][v]=Edge(u,v,0);\n\
+    }\n\n};\n#line 4 \"verify/flows/general-weighted-matching/general_weighted_matching.test.cpp\"\
     \n\nGeneralWeightedMatching<500> gwm;\n\nint main(){\n    cin.tie(nullptr)->sync_with_stdio(false);\n\
     \    int n,m;\n    cin >> n >> m;\n    gwm.init(n);\n    for(int i=0;i<m;i++){\n\
     \        int u,v,w;\n        cin >> u >> v >> w;\n        u++,v++;\n        gwm.add_edge(u,v,w);\n\
@@ -116,7 +118,7 @@ data:
   isVerificationFile: true
   path: verify/flows/general-weighted-matching/general_weighted_matching.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 23:15:31+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/flows/general-weighted-matching/general_weighted_matching.test.cpp

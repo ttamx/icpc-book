@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/geometry/InsidePoly.h
     title: src/geometry/InsidePoly.h
   - icon: ':warning:'
@@ -42,28 +42,28 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/geometry/geo-utils/segment_distance.test.cpp
     title: verify/geometry/geo-utils/segment_distance.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/geometry/geo-utils/segment_intersection.test.cpp
     title: verify/geometry/geo-utils/segment_intersection.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/geometry/inside-poly/polygon_point_containment.test.cpp
     title: verify/geometry/inside-poly/polygon_point_containment.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/geometry/poly-cut/convex_cut.test.cpp
     title: verify/geometry/poly-cut/convex_cut.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: h
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://vlecomte.github.io/cp-geo.pdf,
-  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
+  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
+    \  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
     , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
+    \ \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
     \ src/geometry/GeoUtils.h: line 13: #pragma once found in a non-first line\n"
@@ -114,24 +114,24 @@ data:
   isVerificationFile: false
   path: src/geometry/GeoUtils.h
   requiredBy:
-  - src/geometry/PolyUnion.h
-  - src/geometry/InsidePoly.h
-  - src/geometry/MinEnclosingCircle.h
   - src/geometry/PointInsideHull.h
+  - src/geometry/InsidePoly.h
+  - src/geometry/PolyUnion.h
+  - src/geometry/MinEnclosingCircle.h
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - verify/geometry/poly-cut/convex_cut.test.cpp
-  - verify/geometry/inside-poly/polygon_point_containment.test.cpp
-  - verify/geometry/geo-utils/reflection.test.cpp
-  - verify/geometry/geo-utils/projection.test.cpp
-  - verify/geometry/geo-utils/cross_point.test.cpp
-  - verify/geometry/geo-utils/is_convex.test.cpp
-  - verify/geometry/geo-utils/segment_intersection.test.cpp
-  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
   - verify/geometry/geo-utils/polygon_area.test.cpp
-  - verify/geometry/geo-utils/segment_distance.test.cpp
+  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
+  - verify/geometry/geo-utils/reflection.test.cpp
+  - verify/geometry/geo-utils/cross_point.test.cpp
+  - verify/geometry/geo-utils/segment_intersection.test.cpp
+  - verify/geometry/geo-utils/projection.test.cpp
   - verify/geometry/geo-utils/counter_clockwise.test.cpp
+  - verify/geometry/geo-utils/segment_distance.test.cpp
+  - verify/geometry/geo-utils/is_convex.test.cpp
+  - verify/geometry/inside-poly/polygon_point_containment.test.cpp
+  - verify/geometry/poly-cut/convex_cut.test.cpp
 documentation_of: src/geometry/GeoUtils.h
 layout: document
 redirect_from:

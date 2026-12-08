@@ -2,34 +2,55 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/polynomials/formal-power-series.hpp
     title: src/polynomials/formal-power-series.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/polynomials/linear-recurrence.hpp
     title: src/polynomials/linear-recurrence.hpp
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/polynomials/multipoint-evaluation.hpp
     title: src/polynomials/multipoint-evaluation.hpp
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   - icon: ':x:'
     path: src/polynomials/polynomial-interpolation.hpp
     title: src/polynomials/polynomial-interpolation.hpp
-  - icon: ':question:'
+  - icon: ':x:'
     path: src/polynomials/subproduct-tree.hpp
     title: src/polynomials/subproduct-tree.hpp
+  - icon: ':warning:'
+    path: src/polynomials/sum-of-powers.hpp
+    title: src/polynomials/sum-of-powers.hpp
   - icon: ':x:'
     path: src/polynomials/taylor-shift.hpp
     title: src/polynomials/taylor-shift.hpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+    title: verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+  - icon: ':x:'
     path: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
     title: verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
     title: verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+  - icon: ':x:'
+    path: verify/polynomials/ntt/convolution_mod.test.cpp
+    title: verify/polynomials/ntt/convolution_mod.test.cpp
   - icon: ':x:'
     path: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
     title: verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
@@ -38,7 +59,7 @@ data:
     title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/binpow.hpp\"\n\n/**\n * Author: Teetat\
@@ -53,20 +74,27 @@ data:
   isVerificationFile: false
   path: src/number-theory/binpow.hpp
   requiredBy:
-  - src/polynomials/ntt.hpp
-  - src/polynomials/linear-recurrence.hpp
+  - src/polynomials/subproduct-tree.hpp
   - src/polynomials/multipoint-evaluation.hpp
-  - src/polynomials/polynomial-interpolation.hpp
   - src/polynomials/taylor-shift.hpp
   - src/polynomials/formal-power-series.hpp
-  - src/polynomials/subproduct-tree.hpp
+  - src/polynomials/polynomial-interpolation.hpp
+  - src/polynomials/sum-of-powers.hpp
+  - src/polynomials/linear-recurrence.hpp
+  - src/polynomials/ntt.hpp
   timestamp: '2026-10-04 00:49:42+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
-  - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
   - verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
+  - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
+  - verify/polynomials/ntt/convolution_mod.test.cpp
   - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
 documentation_of: src/number-theory/binpow.hpp
 layout: document
 redirect_from:

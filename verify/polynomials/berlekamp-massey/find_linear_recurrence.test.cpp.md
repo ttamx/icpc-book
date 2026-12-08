@@ -7,14 +7,14 @@ data:
   - icon: ':question:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/polynomials/berlekamp-massey.hpp
     title: src/polynomials/berlekamp-massey.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/find_linear_recurrence
@@ -38,12 +38,12 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/polynomials/berlekamp-massey.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: Finds the shortest recurrence $c$\
-    \ of length $L$ with\n * $s_i = \\sum_{j=1}^{L} c_{j-1} s_{i-j}$ for all $L \\\
-    le i < n$.\n * Needs $2L$ terms to recover a recurrence of order $L$.\n * Usage:\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/polynomials/berlekamp-massey.hpp\"\n\n\
+    /**\n * Author: Teetat T.\n * Description: Finds the shortest recurrence $c$ of\
+    \ length $L$ with\n * $s_i = \\sum_{j=1}^{L} c_{j-1} s_{i-j}$ for all $L \\le\
+    \ i < n$.\n * Needs $2L$ terms to recover a recurrence of order $L$.\n * Usage:\
     \ berlekamp_massey(vector<mint>{0,1,1,3,5,11}) // {1,2}\n * Time: $O(N^2)$\n */\n\
     \ntemplate<class mint>\nvector<mint> berlekamp_massey(const vector<mint> &s){\n\
     \    int n=SZ(s),L=0,m=0;\n    vector<mint> C(n+1),B(n+1),T;\n    C[0]=B[0]=1;\n\
@@ -101,8 +101,8 @@ data:
   isVerificationFile: true
   path: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
   requiredBy: []
-  timestamp: '2026-10-26 18:51:44+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
 layout: document

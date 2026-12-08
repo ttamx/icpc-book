@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/tree/link-cut-tree.hpp
     title: src/tree/link-cut-tree.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum
@@ -35,14 +35,13 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/tree/link-cut-tree.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: Link Cut Tree (1-indexed)\n */\n\
-    \ntemplate<int N,class T>\nstruct LinkCutTree{\n    int ch[N][2],par[N],rev[N];\n\
-    \    T val[N],sum[N],rsum[N],lz[N];\n    void toggle(int v){\n        if(!v)return;\n\
-    \        swap(ch[v][0],ch[v][1]),swap(sum[v],rsum[v]),rev[v]^=1;\n    }\n    void\
-    \ apply(int v,T x){\n        if(!v)return;\n        val[v]=val[v]+x,lz[v]=lz[v]+x;\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/tree/link-cut-tree.hpp\"\n\n/**\n * Author:\
+    \ Teetat T.\n * Description: Link Cut Tree (1-indexed)\n */\n\ntemplate<int N,class\
+    \ T>\nstruct LinkCutTree{\n    int ch[N][2],par[N],rev[N];\n    T val[N],sum[N],rsum[N],lz[N];\n\
+    \    void toggle(int v){\n        if(!v)return;\n        swap(ch[v][0],ch[v][1]),swap(sum[v],rsum[v]),rev[v]^=1;\n\
+    \    }\n    void apply(int v,T x){\n        if(!v)return;\n        val[v]=val[v]+x,lz[v]=lz[v]+x;\n\
     \        sum[v]=sum[v]+x,rsum[v]=rsum[v]+x;\n    }\n    void push(int v){\n  \
     \      if(rev[v])toggle(ch[v][0]),toggle(ch[v][1]),rev[v]=0;\n        apply(ch[v][0],lz[v]),apply(ch[v][1],lz[v]),lz[v]=T();\n\
     \    }\n    void pull(int v){\n        sum[v]=sum[ch[v][0]]+val[v]+sum[ch[v][1]];\n\
@@ -94,8 +93,8 @@ data:
   isVerificationFile: true
   path: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
   requiredBy: []
-  timestamp: '2026-10-26 16:18:54+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
 layout: document

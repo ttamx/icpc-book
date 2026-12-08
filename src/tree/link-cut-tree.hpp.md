@@ -3,15 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
     title: verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
     title: verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/tree/link-cut-tree.hpp\"\n\n/**\n * Author: Teetat T.\n\
@@ -67,10 +67,10 @@ data:
   path: src/tree/link-cut-tree.hpp
   requiredBy: []
   timestamp: '2026-10-26 16:18:54+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
   - verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
+  - verify/tree/link-cut-tree/dynamic_tree_vertex_add_path_sum.test.cpp
 documentation_of: src/tree/link-cut-tree.hpp
 layout: document
 redirect_from:

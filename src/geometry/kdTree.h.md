@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy: []
@@ -11,13 +11,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
+  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
+    \  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
     , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
+    \ \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
     \ src/geometry/kdTree.h: line 8: #pragma once found in a non-first line\n"
@@ -37,9 +37,9 @@ data:
     \t\tint half=SZ(vp)/2;\n\t\t\tfirst=new Node({vp.begin(),vp.begin()+half});\n\t\
     \t\tsecond=new Node({vp.begin()+half,vp.end()});\n\t\t}\n\t}\n};\n\nstruct KDTree{\n\
     \tNode* root;\n\tKDTree(const vector<P>& vp):root(new Node({ALL(vp)})){}\n\tpair<T,P>\
-    \ search(Node *node,const P& p){\n\t\tif(!node->first){\n\t\t\t// uncomment if\
-    \ we should not find the point itself:\n\t\t\t// if(p==node->pt)return {KINF,P()};\n\
-    \t\t\treturn make_pair((p-node->pt).dist2(),node->pt);\n\t\t}\n\t\tNode *f=node->first,*s=node->second;\n\
+    \ search(Node *node,const P& p){\n\t\tif(!node->first){\n\t\t\t// uncomment to\
+    \ not find the point itself:\n\t\t\t// if(p==node->pt)return {KINF,P()};\n\t\t\
+    \treturn make_pair((p-node->pt).dist2(),node->pt);\n\t\t}\n\t\tNode *f=node->first,*s=node->second;\n\
     \t\tT bfirst=f->distance(p),bsec=s->distance(p);\n\t\tif(bfirst>bsec)swap(bsec,bfirst),swap(f,s);\n\
     \t\t// search closest side first, other side if needed\n\t\tauto best=search(f,p);\n\
     \t\tif(bsec<best.first)best=min(best,search(s,p));\n\t\treturn best;\n\t}\n\t\
@@ -51,7 +51,7 @@ data:
   isVerificationFile: false
   path: src/geometry/kdTree.h
   requiredBy: []
-  timestamp: '2026-10-26 18:23:08+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: src/geometry/kdTree.h

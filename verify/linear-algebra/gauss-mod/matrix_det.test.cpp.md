@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/linear-algebra/gauss-mod.hpp
     title: src/linear-algebra/gauss-mod.hpp
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: src/number-theory/modint.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/matrix_det
@@ -37,14 +37,14 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/number-theory/modint.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2026-04-15\n * Description: modular arithmetic\
-    \ operations\n */\n\ntemplate<int mod,int root=0>\nstruct ModInt{\n    using mint\
-    \ = ModInt;\n    \n\tstatic_assert(mod>0,\"mod must be positive\");\n\n    int\
-    \ x;\n\n    constexpr ModInt():x(0){}\n    constexpr ModInt(ll x):x((x%=mod)<0?x+mod:x){}\n\
-    \    constexpr explicit operator int()const{return x;}\n    constexpr int val()const{return\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/number-theory/modint.hpp\"\n\n/**\n * Author:\
+    \ Teetat T.\n * Date: 2026-04-15\n * Description: modular arithmetic operations\n\
+    \ */\n\ntemplate<int mod,int root=0>\nstruct ModInt{\n    using mint = ModInt;\n\
+    \    \n\tstatic_assert(mod>0,\"mod must be positive\");\n\n    int x;\n\n    constexpr\
+    \ ModInt():x(0){}\n    constexpr ModInt(ll x):x((x%=mod)<0?x+mod:x){}\n    constexpr\
+    \ explicit operator int()const{return x;}\n    constexpr int val()const{return\
     \ x;}\n    constexpr static int get_mod(){return mod;}\n    constexpr static mint\
     \ get_root(){return mint(root);}\n    \n    constexpr mint operator-()const{\n\
     \        mint res;\n        res.x=x?mod-x:0;\n        return res;\n    }\n   \
@@ -114,8 +114,8 @@ data:
   isVerificationFile: true
   path: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
   requiredBy: []
-  timestamp: '2026-10-26 18:51:44+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
 layout: document

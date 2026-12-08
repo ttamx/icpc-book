@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/miscellaneous/integral.test.cpp
     title: verify/miscellaneous/integral.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/miscellaneous/integrate.hpp\"\n\n/**\n * Author: Teetat\
@@ -29,7 +29,7 @@ data:
   path: src/miscellaneous/integrate.hpp
   requiredBy: []
   timestamp: '2026-10-04 01:15:02+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/miscellaneous/integral.test.cpp
 documentation_of: src/miscellaneous/integrate.hpp

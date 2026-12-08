@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/graph/k-th-shortest-path.hpp
     title: src/graph/k-th-shortest-path.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/k_shortest_walk
@@ -35,32 +35,32 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/graph/k-th-shortest-path.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: K-th shortest path\n */\n\nvector<ll>\
-    \ kth_shortest_path(vector<vector<pair<int,ll>>> &adj,int s,int t,int k){\n  \
-    \  int n=adj.size();\n    vector<vector<pair<int,ll>>> radj(n);\n    for(int u=0;u<n;u++)for(auto\
-    \ [v,w]:adj[u])radj[v].emplace_back(u,w);\n    using P = pair<ll,int>;\n    priority_queue<P,vector<P>,greater<P>>\
-    \ pq;\n    vector<ll> dist(n,LINF);\n    vector<int> par(n,-1);\n    pq.emplace(dist[t]=0,t);\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/graph/k-th-shortest-path.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Description: K-th shortest path\n */\n\nvector<ll> kth_shortest_path(vector<vector<pair<int,ll>>>\
+    \ &adj,\n    int s,int t,int k){\n    int n=adj.size();\n    vector<vector<pair<int,ll>>>\
+    \ radj(n);\n    for(int u=0;u<n;u++)for(auto [v,w]:adj[u])radj[v].eb(u,w);\n \
+    \   using P = pair<ll,int>;\n    priority_queue<P,vector<P>,greater<P>> pq;\n\
+    \    vector<ll> dist(n,LINF);\n    vector<int> par(n,-1);\n    pq.emplace(dist[t]=0,t);\n\
     \    while(!pq.empty()){\n        auto [d,u]=pq.top();pq.pop();\n        if(d>dist[u])continue;\n\
-    \        for(auto [v,w]:radj[u])if(d+w<dist[v])pq.emplace(dist[v]=d+w,v),par[v]=u;\n\
+    \        for(auto [v,w]:radj[u])if(d+w<dist[v])\n            pq.emplace(dist[v]=d+w,v),par[v]=u;\n\
     \    }\n    if(dist[s]==LINF)return {};\n    struct Node{\n        ll val;\n \
     \       int id,rank,l,r;\n    };\n    vector<Node> nodes;\n    auto new_node=[&](ll\
     \ val,int id,int rank,int l,int r){\n        nodes.emplace_back(Node{val,id,rank,l,r});\n\
     \        return (int)nodes.size()-1;\n    };\n    function<int(int,ll,int)> insert=[&](int\
-    \ t,ll val,int id){\n        if(t==-1||val<nodes[t].val)return new_node(val,id,0,t,-1);\n\
+    \ t,ll val,int id){\n        if(t==-1||val<nodes[t].val)\n            return new_node(val,id,0,t,-1);\n\
     \        int l=nodes[t].l,r=insert(nodes[t].r,val,id);\n        if(l==-1||nodes[r].rank>nodes[l].rank)swap(l,r);\n\
-    \        return new_node(nodes[t].val,nodes[t].id,r!=-1?nodes[r].rank+1:0,l,r);\n\
+    \        return new_node(nodes[t].val,nodes[t].id,\n            r!=-1?nodes[r].rank+1:0,l,r);\n\
     \    };\n    vector<int> ptr(n,-1);\n    vector<vector<int>> ch(n);\n    for(int\
-    \ i=0;i<n;i++)if(par[i]!=-1)ch[par[i]].emplace_back(i);\n    queue<int> q;\n \
-    \   q.emplace(t);\n    while(!q.empty()){\n        int u=q.front();q.pop();\n\
-    \        bool f=false;\n        for(auto [v,w]:adj[u])if(dist[v]<LINF){\n    \
-    \        ll c=w+dist[v]-dist[u];\n            if(!f&&!c&&v==par[u]){\n       \
-    \         f=true;\n                continue;\n            }\n            ptr[u]=insert(ptr[u],c,v);\n\
-    \        }\n        for(auto v:ch[u]){\n            ptr[v]=ptr[u];\n         \
-    \   q.emplace(v);\n        }\n    }\n    vector<ll> ans{dist[s]};\n    if(ptr[s]==-1)return\
-    \ ans;\n    pq.emplace(dist[s]+nodes[ptr[s]].val,ptr[s]);\n    while(!pq.empty()&&ans.size()<k){\n\
+    \ i=0;i<n;i++)if(par[i]!=-1)ch[par[i]].eb(i);\n    queue<int> q;\n    q.emplace(t);\n\
+    \    while(!q.empty()){\n        int u=q.front();q.pop();\n        bool f=false;\n\
+    \        for(auto [v,w]:adj[u])if(dist[v]<LINF){\n            ll c=w+dist[v]-dist[u];\n\
+    \            if(!f&&!c&&v==par[u]){\n                f=true;\n               \
+    \ continue;\n            }\n            ptr[u]=insert(ptr[u],c,v);\n        }\n\
+    \        for(auto v:ch[u]){\n            ptr[v]=ptr[u];\n            q.emplace(v);\n\
+    \        }\n    }\n    vector<ll> ans{dist[s]};\n    if(ptr[s]==-1)return ans;\n\
+    \    pq.emplace(dist[s]+nodes[ptr[s]].val,ptr[s]);\n    while(!pq.empty()&&ans.size()<k){\n\
     \        auto [d,u]=pq.top();pq.pop();\n        ans.emplace_back(d);\n       \
     \ ll val=nodes[u].val;\n        int v=nodes[u].id,l=nodes[u].l,r=nodes[u].r;\n\
     \        if(ptr[v]!=-1)pq.emplace(d+nodes[ptr[v]].val,ptr[v]);\n        if(l!=-1)pq.emplace(d+nodes[l].val-val,l);\n\
@@ -84,8 +84,8 @@ data:
   isVerificationFile: true
   path: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 23:15:31+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
 layout: document

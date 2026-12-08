@@ -35,11 +35,11 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/flows/general-matching.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2025-09-03\n * Description: General matching\
-    \ using blossom algorithm (1-indexed).\n * Time: O(EV \\alpha(V)).\n */\n\ntemplate<int\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/flows/general-matching.hpp\"\n\n/**\n *\
+    \ Author: Teetat T.\n * Date: 2025-09-03\n * Description: General matching using\
+    \ blossom algorithm (1-indexed).\n * Time: O(EV \\alpha(V)).\n */\n\ntemplate<int\
     \ N>\nstruct GeneralMatching{\n\nint n,m;\nvector<int> adj[N+1];\nint fa[N+1],link[N+1],match[N+1],vis[N+1],dep[N+1];\n\
     queue<int> q;\n\nint find(int u){\n    while(fa[u]!=u)u=fa[u]=fa[fa[u]];\n   \
     \ return u;\n}\nint get_lca(int u,int v){\n    u=find(u),v=find(v);\n    while(u!=v){\n\
@@ -87,7 +87,7 @@ data:
   isVerificationFile: true
   path: verify/flows/general-matching/general_matching.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 23:15:31+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/flows/general-matching/general_matching.test.cpp

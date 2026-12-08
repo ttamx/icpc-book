@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: src/geometry/GeoUtils.h
     title: src/geometry/GeoUtils.h
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy: []
@@ -15,13 +15,13 @@ data:
   attributes:
     links:
     - https://codeforces.com/gym/101673/submission/50481926
-  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
+  bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
+    \  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
     , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/opt/hostedtoolcache/Python/3.14.8/x64/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
+    \ \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
     \ src/geometry/PolyUnion.h: line 12: #pragma once found in a non-first line\n"
@@ -40,7 +40,7 @@ data:
     \ u=0;u<SZ(poly[j]);u++){\n\t\t\t\tP C=poly[j][u],D=poly[j][(u+1)%SZ(poly[j])];\n\
     \t\t\t\tint sc=sideOf(A,B,C),sd=sideOf(A,B,D);\n\t\t\t\tif(sc!=sd){\n\t\t\t\t\t\
     double sa=C.cross(D,A),sb=C.cross(D,B);\n\t\t\t\t\tif(min(sc,sd)<0)\n\t\t\t\t\t\
-    \tsegs.emplace_back(sa/(sa-sb),sgn(sc-sd));\n\t\t\t\t}else if(!sc&&!sd&&j<i&&sgn((B-A).dot(D-C))>0){\n\
+    \tsegs.eb(sa/(sa-sb),sgn(sc-sd));\n\t\t\t\t}else if(!sc&&!sd&&j<i&&sgn((B-A).dot(D-C))>0){\n\
     \t\t\t\t\tsegs.emplace_back(rat(C-A,B-A),1);\n\t\t\t\t\tsegs.emplace_back(rat(D-A,B-A),-1);\n\
     \t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsort(ALL(segs));\n\t\tfor(auto &s:segs)s.first=min(max(s.first,0.0),1.0);\n\
     \t\tdouble sum=0;int cnt=segs[0].second;\n\t\tfor(int j=1;j<SZ(segs);j++){\n\t\
@@ -52,7 +52,7 @@ data:
   isVerificationFile: false
   path: src/geometry/PolyUnion.h
   requiredBy: []
-  timestamp: '2026-10-26 18:23:08+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: src/geometry/PolyUnion.h

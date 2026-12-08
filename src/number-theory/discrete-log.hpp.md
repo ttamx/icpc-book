@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
     title: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/discrete-log.hpp\"\n\n/**\n * Author:\
@@ -38,7 +38,7 @@ data:
   path: src/number-theory/discrete-log.hpp
   requiredBy: []
   timestamp: '2026-10-04 00:49:42+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
 documentation_of: src/number-theory/discrete-log.hpp

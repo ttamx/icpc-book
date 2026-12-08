@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/number-theory/factorization.hpp
     title: src/number-theory/factorization.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/factorize
@@ -34,11 +34,11 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/number-theory/factorization.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Description: Deterministic Miller-Rabin primality\
-    \ test for\n *  all 64-bit $n$ and Pollard rho factorization.\n *  \\texttt{factor(n)}\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/number-theory/factorization.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Description: Deterministic Miller-Rabin primality test\
+    \ for\n *  all 64-bit $n$ and Pollard rho factorization.\n *  \\texttt{factor(n)}\
     \ returns the prime factors of $n$ sorted,\n *  with multiplicity (empty for $n=1$).\n\
     \ * Usage: factor(360); // {2,2,2,3,3,5}\n * Time: $O(n^{1/4})$ gcd/mulmod for\
     \ factor, $O(7\\log n)$ for is\\_prime.\n */\n\nu64 mulmod(u64 a,u64 b,u64 m){return\
@@ -70,8 +70,8 @@ data:
   isVerificationFile: true
   path: verify/number-theory/factorization/factorize.test.cpp
   requiredBy: []
-  timestamp: '2026-10-04 00:49:42+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/number-theory/factorization/factorize.test.cpp
 layout: document

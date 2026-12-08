@@ -35,17 +35,17 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/flows/hopcroft-karp.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2024-03-31\n * Description: Fast bipartite\
-    \ matching algorithm. Left $[0,n)$,\n * right $[0,m)$; after max\\_matching(),\
-    \ match[i] ($i<n$) is\n * $n+$(matched right vertex) or -1.\n * Time: $O(E\\sqrt{V})$\n\
-    \ */\n\nstruct HopcroftKarp{\n    int n,m;\n    vector<int> match,lv,ptr;\n  \
-    \  vector<vector<int>> adj;\n    HopcroftKarp(){}\n    HopcroftKarp(int _n,int\
-    \ _m){init(_n,_m);}\n    void init(int _n,int _m){n=_n,m=_m,adj.assign(n+m,{});}\n\
-    \    void add_edge(int u,int v){adj[u].pb(v+n);}\n    void bfs(){\n        lv.assign(n,-1);\n\
-    \        vector<int> q;\n        for(int i=0;i<n;i++)if(match[i]==-1)lv[i]=0,q.pb(i);\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/flows/hopcroft-karp.hpp\"\n\n/**\n * Author:\
+    \ Teetat T.\n * Date: 2024-03-31\n * Description: Fast bipartite matching algorithm.\
+    \ Left $[0,n)$,\n * right $[0,m)$; after max\\_matching(), match[i] ($i<n$) is\n\
+    \ * $n+$(matched right vertex) or -1.\n * Time: $O(E\\sqrt{V})$\n */\n\nstruct\
+    \ HopcroftKarp{\n    int n,m;\n    vector<int> match,lv,ptr;\n    vector<vector<int>>\
+    \ adj;\n    HopcroftKarp(){}\n    HopcroftKarp(int _n,int _m){init(_n,_m);}\n\
+    \    void init(int _n,int _m){n=_n,m=_m,adj.assign(n+m,{});}\n    void add_edge(int\
+    \ u,int v){adj[u].pb(v+n);}\n    void bfs(){\n        lv.assign(n,-1);\n     \
+    \   vector<int> q;\n        for(int i=0;i<n;i++)if(match[i]==-1)lv[i]=0,q.pb(i);\n\
     \        for(int i=0;i<SZ(q);i++)for(int v:adj[q[i]])\n            if(int w=match[v];w!=-1&&lv[w]==-1)\n\
     \                lv[w]=lv[q[i]]+1,q.pb(w);\n    }\n    bool dfs(int u){\n    \
     \    for(int &i=ptr[u];i<SZ(adj[u]);i++){\n            int v=adj[u][i],w=match[v];\n\
@@ -74,7 +74,7 @@ data:
   isVerificationFile: true
   path: verify/flows/hopcroft-karp/bipartitematching.test.cpp
   requiredBy: []
-  timestamp: '2026-10-04 01:45:10+07:00'
+  timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/flows/hopcroft-karp/bipartitematching.test.cpp

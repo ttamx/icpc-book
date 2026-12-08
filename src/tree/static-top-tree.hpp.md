@@ -6,15 +6,15 @@ data:
     title: src/contest/template.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
     title: verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
     title: verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/contest/template.hpp\"\n#include<bits/stdc++.h>\n#include<ext/pb_ds/assoc_container.hpp>\n\
@@ -33,13 +33,13 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 3 \"src/tree/static-top-tree.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2024-11-14\n * Description: Static top\
-    \ tree of a tree with vertices $1..n$ (adj has size $n+1$, root $1$).\n * Node\
-    \ pool is 1-indexed, 0 = null, at most $2n-1$ nodes; vertex $v$ is its own Vertex/AddVertex\
-    \ node.\n * Balanced by subtree size, height $O(\\log n)$.\n * StaticTopTreeRerootingDP\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 3 \"src/tree/static-top-tree.hpp\"\n\n/**\n * Author:\
+    \ Teetat T.\n * Date: 2024-11-14\n * Description: Static top tree of a tree with\
+    \ vertices $1..n$ (adj has size $n+1$, root $1$).\n * Node pool is 1-indexed,\
+    \ 0 = null, at most $2n-1$ nodes; vertex $v$ is its own Vertex/AddVertex node.\n\
+    \ * Balanced by subtree size, height $O(\\log n)$.\n * StaticTopTreeRerootingDP\
     \ takes a DP struct D (interface in the code).\n * After changing the data of\
     \ $v$, call update($v$).\n * Time: build $O(n \\log n)$, update / query\\_subtree\
     \ / query\\_reroot $O(\\log n)$, query\\_all $O(1)$\n */\n\nstruct StaticTopTree{\n\
@@ -150,11 +150,11 @@ data:
   isVerificationFile: false
   path: src/tree/static-top-tree.hpp
   requiredBy: []
-  timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
   - verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
+  - verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
 documentation_of: src/tree/static-top-tree.hpp
 layout: document
 redirect_from:

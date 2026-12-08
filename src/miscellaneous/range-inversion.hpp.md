@@ -2,84 +2,83 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
+    title: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/miscellaneous/range-inversion.hpp\"\n\n/**\n * Author:\
-    \ Teetat T.\n * Date: 2025-10-31\n * Description: Online range inversion count.\
-    \ Set n and a[1..n]\n * (compressed to values in 1..n), call build(), then query(L,R)\n\
-    \ * counts inversions in a[L..R] (1-indexed, inclusive).\n * Needs n < N; K =\
-    \ block size ($\\sqrt{N}$).\n * Time: build $O(N\\sqrt{N})$, query $O(\\sqrt{N})$\n\
-    \ */\n\nconst int N=1e5+5;\nconst int K=320;\n\nint n,k;\nint a[N];\npair<int,int>\
-    \ b[N],c[N];\nint block[N],l[K],r[K],pre[N],suf[N];\nll dp[K][K];\nint cnt[K][N];\
-    \ // prefix counts <= n*K, fits in int\n \nstruct Fenwick{\n\tint t[N];\n\tvoid\
-    \ update(int i,int v){\t\n\t\twhile(i<N)t[i]+=v,i+=i&-i;\n\t}\n\tint query(int\
-    \ i){\n\t\tint res=0;\n\t\twhile(i>0)res+=t[i],i-=i&-i;\n\t\treturn res;\n\t}\n\
-    }f;\n \nll calc(vector<int> &l,vector<int> &r){\n\tll res=0;\n\tint p=0;\n\tfor(auto\
-    \ x:l){\n\t\twhile(p<r.size()&&x>r[p])p++;\n\t\tres+=p;\n\t}\n\treturn res;\n\
-    }\n \nll query(int L,int R){\n\tint bl=block[L],br=block[R];\n\tvector<int> x,y;\n\
-    \tif(bl==br){\n\t\tfor(int i=l[bl];i<=r[bl];i++){\n\t\t\tauto [val,id]=c[i];\n\
-    \t\t\tif(id<L)x.emplace_back(val);\n\t\t\tif(L<=id&&id<=R)y.emplace_back(val);\n\
-    \t\t}\n\t\treturn pre[R]-(L==l[bl]?0:pre[L-1])-calc(x,y);\n\t}\n\tll ans=suf[L]+dp[bl+1][br-1]+pre[R];\n\
-    \tfor(int i=bl+1;i<br;i++)ans+=cnt[i][r[bl]]-cnt[i][L-1]+cnt[i][R]-cnt[i][l[br]-1];\n\
-    \tfor(int i=l[bl];i<=r[bl];i++){\n\t\tauto [val,id]=c[i];\n\t\tif(L<=id)x.emplace_back(val);\n\
-    \t}\n\tfor(int i=l[br];i<=r[br];i++){\n\t\tauto [val,id]=c[i];\n\t\tif(id<=R)y.emplace_back(val);\n\
-    \t}\n\treturn ans+calc(x,y);\n}\n \nvoid build(){\n    for(int i=1;i<=n;i++){\n\
-    \        b[i]={a[i],i};\n    }\n\tk=(n-1)/K+1;\n\tfor(int i=1;i<=k;i++){\n   \
-    \     l[i]=r[i-1]+1,r[i]=i*K;\n    }\n\tr[k]=n;\n\tfor(int i=1;i<=k;i++){\n\t\t\
-    sort(b+l[i],b+r[i]+1);\n\t\tfor(int j=l[i];j<=r[i];j++){\n            block[j]=i,c[j]=b[j];\n\
-    \        }\n\t\tint res=0;\n\t\tfor(int j=l[i];j<=r[i];j++){\n\t\t\tf.update(a[j],+1);\n\
-    \t\t\tres+=f.query(n)-f.query(a[j]);\n\t\t\tpre[j]=res;\n\t\t}\n\t\tdp[i][i]=res;\n\
-    \t\tfor(int j=l[i];j<=r[i];j++){\n\t\t\tsuf[j]=res;\n\t\t\tf.update(a[j],-1);\n\
-    \t\t\tres-=f.query(a[j]-1);\n\t\t}\n\t}\n\tsort(b+1,b+n+1);\n\tfor(int i=1;i<=k;i++){\n\
-    \t\tfor(int j=1,p=l[i];j<=n;j++){\n\t\t\tauto [val,id]=b[j];\n\t\t\twhile(p<=r[i]&&val>c[p].first)p++;\n\
-    \t\t\tif(id<l[i])cnt[i][id]=p-l[i];\n\t\t}\n\t\tfor(int j=1,p=l[i];j<=n;j++){\n\
-    \t\t\tauto [val,id]=b[j];\n\t\t\twhile(p<=r[i]&&val>=c[p].first)p++;\n\t\t\tif(id>r[i])cnt[i][id]=r[i]-p+1;\n\
-    \t\t}\n\t\tfor(int j=1;j<=n;j++)cnt[i][j]+=cnt[i][j-1];\n\t}\n\tfor(int sz=2;sz<=k;sz++){\n\
-    \t\tfor(int i=1,j=sz;j<=k;i++,j++){\n\t\t\tdp[i][j]=dp[i+1][j]+dp[i][j-1]-dp[i+1][j-1]+cnt[j][r[i]]-cnt[j][l[i]-1];\n\
-    \t\t}\n\t}\n}\n"
-  code: "#pragma once\n\n/**\n * Author: Teetat T.\n * Date: 2025-10-31\n * Description:\
-    \ Online range inversion count. Set n and a[1..n]\n * (compressed to values in\
-    \ 1..n), call build(), then query(L,R)\n * counts inversions in a[L..R] (1-indexed,\
-    \ inclusive).\n * Needs n < N; K = block size ($\\sqrt{N}$).\n * Time: build $O(N\\\
-    sqrt{N})$, query $O(\\sqrt{N})$\n */\n\nconst int N=1e5+5;\nconst int K=320;\n\
-    \nint n,k;\nint a[N];\npair<int,int> b[N],c[N];\nint block[N],l[K],r[K],pre[N],suf[N];\n\
-    ll dp[K][K];\nint cnt[K][N]; // prefix counts <= n*K, fits in int\n \nstruct Fenwick{\n\
-    \tint t[N];\n\tvoid update(int i,int v){\t\n\t\twhile(i<N)t[i]+=v,i+=i&-i;\n\t\
-    }\n\tint query(int i){\n\t\tint res=0;\n\t\twhile(i>0)res+=t[i],i-=i&-i;\n\t\t\
-    return res;\n\t}\n}f;\n \nll calc(vector<int> &l,vector<int> &r){\n\tll res=0;\n\
-    \tint p=0;\n\tfor(auto x:l){\n\t\twhile(p<r.size()&&x>r[p])p++;\n\t\tres+=p;\n\
-    \t}\n\treturn res;\n}\n \nll query(int L,int R){\n\tint bl=block[L],br=block[R];\n\
-    \tvector<int> x,y;\n\tif(bl==br){\n\t\tfor(int i=l[bl];i<=r[bl];i++){\n\t\t\t\
-    auto [val,id]=c[i];\n\t\t\tif(id<L)x.emplace_back(val);\n\t\t\tif(L<=id&&id<=R)y.emplace_back(val);\n\
-    \t\t}\n\t\treturn pre[R]-(L==l[bl]?0:pre[L-1])-calc(x,y);\n\t}\n\tll ans=suf[L]+dp[bl+1][br-1]+pre[R];\n\
-    \tfor(int i=bl+1;i<br;i++)ans+=cnt[i][r[bl]]-cnt[i][L-1]+cnt[i][R]-cnt[i][l[br]-1];\n\
-    \tfor(int i=l[bl];i<=r[bl];i++){\n\t\tauto [val,id]=c[i];\n\t\tif(L<=id)x.emplace_back(val);\n\
-    \t}\n\tfor(int i=l[br];i<=r[br];i++){\n\t\tauto [val,id]=c[i];\n\t\tif(id<=R)y.emplace_back(val);\n\
-    \t}\n\treturn ans+calc(x,y);\n}\n \nvoid build(){\n    for(int i=1;i<=n;i++){\n\
-    \        b[i]={a[i],i};\n    }\n\tk=(n-1)/K+1;\n\tfor(int i=1;i<=k;i++){\n   \
-    \     l[i]=r[i-1]+1,r[i]=i*K;\n    }\n\tr[k]=n;\n\tfor(int i=1;i<=k;i++){\n\t\t\
-    sort(b+l[i],b+r[i]+1);\n\t\tfor(int j=l[i];j<=r[i];j++){\n            block[j]=i,c[j]=b[j];\n\
-    \        }\n\t\tint res=0;\n\t\tfor(int j=l[i];j<=r[i];j++){\n\t\t\tf.update(a[j],+1);\n\
-    \t\t\tres+=f.query(n)-f.query(a[j]);\n\t\t\tpre[j]=res;\n\t\t}\n\t\tdp[i][i]=res;\n\
-    \t\tfor(int j=l[i];j<=r[i];j++){\n\t\t\tsuf[j]=res;\n\t\t\tf.update(a[j],-1);\n\
-    \t\t\tres-=f.query(a[j]-1);\n\t\t}\n\t}\n\tsort(b+1,b+n+1);\n\tfor(int i=1;i<=k;i++){\n\
-    \t\tfor(int j=1,p=l[i];j<=n;j++){\n\t\t\tauto [val,id]=b[j];\n\t\t\twhile(p<=r[i]&&val>c[p].first)p++;\n\
-    \t\t\tif(id<l[i])cnt[i][id]=p-l[i];\n\t\t}\n\t\tfor(int j=1,p=l[i];j<=n;j++){\n\
-    \t\t\tauto [val,id]=b[j];\n\t\t\twhile(p<=r[i]&&val>=c[p].first)p++;\n\t\t\tif(id>r[i])cnt[i][id]=r[i]-p+1;\n\
-    \t\t}\n\t\tfor(int j=1;j<=n;j++)cnt[i][j]+=cnt[i][j-1];\n\t}\n\tfor(int sz=2;sz<=k;sz++){\n\
-    \t\tfor(int i=1,j=sz;j<=k;i++,j++){\n\t\t\tdp[i][j]=dp[i+1][j]+dp[i][j-1]-dp[i+1][j-1]+cnt[j][r[i]]-cnt[j][l[i]-1];\n\
-    \t\t}\n\t}\n}"
+    \ Teetat T.\n * Date: 2026-12-08\n * Description: Online range inversion count,\
+    \ query(l,r) over\n * $a[l,r)$, any values. $\\sqrt n$ blocks: in-block pre/suf,\n\
+    \ * cnt[t][j] = prefix pairs (position, block $t$), dp over blocks.\n * Time:\
+    \ build $O(N\\sqrt N)$ (and memory), query $O(\\sqrt N)$\n * Status: stress-tested\n\
+    \ */\n\nstruct RangeInversion{\n\tint n,B,k;\n\tvector<int> p,o; // o: positions\
+    \ of each block sorted by p\n\tvector<ll> pre,suf;\n\tvector<vector<int>> cnt;\n\
+    \tvector<vector<ll>> dp;\n\tRangeInversion(const vector<int> &a):n(SZ(a)),\n\t\
+    \tB(max(1,(int)sqrt(n))),k((n+B-1)/B),p(n),o(n),pre(n),\n\t\tsuf(n),cnt(k,vector<int>(n+1)),dp(k+1,vector<ll>(k+1)){\n\
+    \t\tiota(ALL(o),0);\n\t\tsort(ALL(o),[&](int i,int j){\n\t\t\treturn pair(a[i],i)<pair(a[j],j);});\n\
+    \t\tfor(int i=0;i<n;i++)p[o[i]]=i;\n\t\tiota(ALL(o),0);\n\t\tfor(int t=0;t<k;t++){\n\
+    \t\t\tint L=t*B,R=min(n,L+B);\n\t\t\tll s=0;\n\t\t\tfor(int j=L;j<R;j++){\n\t\t\
+    \t\tfor(int i=L;i<j;i++)s+=p[i]>p[j];\n\t\t\t\tpre[j]=s;\n\t\t\t}\n\t\t\ts=0;\n\
+    \t\t\tfor(int j=R-1;j>=L;j--){\n\t\t\t\tfor(int i=j+1;i<R;i++)s+=p[j]>p[i];\n\t\
+    \t\t\tsuf[j]=s;\n\t\t\t}\n\t\t\tsort(o.begin()+L,o.begin()+R,[&](int i,int j){\n\
+    \t\t\t\treturn p[i]<p[j];});\n\t\t\tvector<int> c(n+1); // c[v] = #block values\
+    \ < v\n\t\t\tfor(int j=L;j<R;j++)c[p[j]+1]=1;\n\t\t\tpartial_sum(ALL(c),c.begin());\n\
+    \t\t\tfor(int j=0;j<n;j++)cnt[t][j+1]=cnt[t][j]+\n\t\t\t\t(j<L?c[p[j]]:j>=R?R-L-c[p[j]+1]:0);\n\
+    \t\t}\n\t\tfor(int i=k-1;i>=0;i--){\n\t\t\tint L=i*B,R=min(n,L+B);\n\t\t\tdp[i][i]=pre[R-1];\n\
+    \t\t\tfor(int j=i+1;j<k;j++)\n\t\t\t\tdp[i][j]=dp[i+1][j]+dp[i][j-1]-dp[i+1][j-1]\n\
+    \t\t\t\t\t+cnt[j][R]-cnt[j][L];\n\t\t}\n\t}\n\tll merge(vector<int> &x,vector<int>\
+    \ &y){ // #(x>y)\n\t\tll res=0;\n\t\tfor(int i=0,j=0;i<SZ(x);res+=j,i++)\n\t\t\
+    \twhile(j<SZ(y)&&y[j]<x[i])j++;\n\t\treturn res;\n\t}\n\tll query(int l,int r){\n\
+    \t\tif(l>=r)return 0;\n\t\tint bl=l/B,br=(r-1)/B,L=bl*B,R=min(n,L+B),M=br*B;\n\
+    \t\tvector<int> x,y;\n\t\tif(bl==br){\n\t\t\tfor(int i=L;i<R;i++){\n\t\t\t\tint\
+    \ j=o[i];\n\t\t\t\tif(j<l)x.pb(p[j]);\n\t\t\t\telse if(j<r)y.pb(p[j]);\n\t\t\t\
+    }\n\t\t\treturn pre[r-1]-(l>L?pre[l-1]:0)-merge(x,y);\n\t\t}\n\t\tll res=suf[l]+pre[r-1]+dp[bl+1][br-1];\n\
+    \t\tfor(int t=bl+1;t<br;t++)\n\t\t\tres+=cnt[t][R]-cnt[t][l]+cnt[t][r]-cnt[t][M];\n\
+    \t\tfor(int i=L;i<R;i++)if(o[i]>=l)x.pb(p[o[i]]);\n\t\tfor(int i=M;i<min(n,M+B);i++)if(o[i]<r)y.pb(p[o[i]]);\n\
+    \t\treturn res+merge(x,y);\n\t}\n};\n"
+  code: "#pragma once\n\n/**\n * Author: Teetat T.\n * Date: 2026-12-08\n * Description:\
+    \ Online range inversion count, query(l,r) over\n * $a[l,r)$, any values. $\\\
+    sqrt n$ blocks: in-block pre/suf,\n * cnt[t][j] = prefix pairs (position, block\
+    \ $t$), dp over blocks.\n * Time: build $O(N\\sqrt N)$ (and memory), query $O(\\\
+    sqrt N)$\n * Status: stress-tested\n */\n\nstruct RangeInversion{\n\tint n,B,k;\n\
+    \tvector<int> p,o; // o: positions of each block sorted by p\n\tvector<ll> pre,suf;\n\
+    \tvector<vector<int>> cnt;\n\tvector<vector<ll>> dp;\n\tRangeInversion(const vector<int>\
+    \ &a):n(SZ(a)),\n\t\tB(max(1,(int)sqrt(n))),k((n+B-1)/B),p(n),o(n),pre(n),\n\t\
+    \tsuf(n),cnt(k,vector<int>(n+1)),dp(k+1,vector<ll>(k+1)){\n\t\tiota(ALL(o),0);\n\
+    \t\tsort(ALL(o),[&](int i,int j){\n\t\t\treturn pair(a[i],i)<pair(a[j],j);});\n\
+    \t\tfor(int i=0;i<n;i++)p[o[i]]=i;\n\t\tiota(ALL(o),0);\n\t\tfor(int t=0;t<k;t++){\n\
+    \t\t\tint L=t*B,R=min(n,L+B);\n\t\t\tll s=0;\n\t\t\tfor(int j=L;j<R;j++){\n\t\t\
+    \t\tfor(int i=L;i<j;i++)s+=p[i]>p[j];\n\t\t\t\tpre[j]=s;\n\t\t\t}\n\t\t\ts=0;\n\
+    \t\t\tfor(int j=R-1;j>=L;j--){\n\t\t\t\tfor(int i=j+1;i<R;i++)s+=p[j]>p[i];\n\t\
+    \t\t\tsuf[j]=s;\n\t\t\t}\n\t\t\tsort(o.begin()+L,o.begin()+R,[&](int i,int j){\n\
+    \t\t\t\treturn p[i]<p[j];});\n\t\t\tvector<int> c(n+1); // c[v] = #block values\
+    \ < v\n\t\t\tfor(int j=L;j<R;j++)c[p[j]+1]=1;\n\t\t\tpartial_sum(ALL(c),c.begin());\n\
+    \t\t\tfor(int j=0;j<n;j++)cnt[t][j+1]=cnt[t][j]+\n\t\t\t\t(j<L?c[p[j]]:j>=R?R-L-c[p[j]+1]:0);\n\
+    \t\t}\n\t\tfor(int i=k-1;i>=0;i--){\n\t\t\tint L=i*B,R=min(n,L+B);\n\t\t\tdp[i][i]=pre[R-1];\n\
+    \t\t\tfor(int j=i+1;j<k;j++)\n\t\t\t\tdp[i][j]=dp[i+1][j]+dp[i][j-1]-dp[i+1][j-1]\n\
+    \t\t\t\t\t+cnt[j][R]-cnt[j][L];\n\t\t}\n\t}\n\tll merge(vector<int> &x,vector<int>\
+    \ &y){ // #(x>y)\n\t\tll res=0;\n\t\tfor(int i=0,j=0;i<SZ(x);res+=j,i++)\n\t\t\
+    \twhile(j<SZ(y)&&y[j]<x[i])j++;\n\t\treturn res;\n\t}\n\tll query(int l,int r){\n\
+    \t\tif(l>=r)return 0;\n\t\tint bl=l/B,br=(r-1)/B,L=bl*B,R=min(n,L+B),M=br*B;\n\
+    \t\tvector<int> x,y;\n\t\tif(bl==br){\n\t\t\tfor(int i=L;i<R;i++){\n\t\t\t\tint\
+    \ j=o[i];\n\t\t\t\tif(j<l)x.pb(p[j]);\n\t\t\t\telse if(j<r)y.pb(p[j]);\n\t\t\t\
+    }\n\t\t\treturn pre[r-1]-(l>L?pre[l-1]:0)-merge(x,y);\n\t\t}\n\t\tll res=suf[l]+pre[r-1]+dp[bl+1][br-1];\n\
+    \t\tfor(int t=bl+1;t<br;t++)\n\t\t\tres+=cnt[t][R]-cnt[t][l]+cnt[t][r]-cnt[t][M];\n\
+    \t\tfor(int i=L;i<R;i++)if(o[i]>=l)x.pb(p[o[i]]);\n\t\tfor(int i=M;i<min(n,M+B);i++)if(o[i]<r)y.pb(p[o[i]]);\n\
+    \t\treturn res+merge(x,y);\n\t}\n};\n"
   dependsOn: []
   isVerificationFile: false
   path: src/miscellaneous/range-inversion.hpp
   requiredBy: []
-  timestamp: '2026-10-03 23:45:06+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
 documentation_of: src/miscellaneous/range-inversion.hpp
 layout: document
 redirect_from:

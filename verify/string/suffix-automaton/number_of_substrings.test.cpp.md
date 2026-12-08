@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: src/string/suffix-automaton.hpp
     title: src/string/suffix-automaton.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_substrings
@@ -35,15 +35,15 @@ data:
     \ U>\nbool chmin(T &a,U b){return b<a?a=b,1:0;}\ntemplate<class T,class U>\nbool\
     \ chmax(T &a,U b){return a<b?a=b,1:0;}\ntemplate<class T,class U>\nT SUM(const\
     \ U &a){return accumulate(ALL(a),T{});}\n\ntemplate<class T>\nusing ordered_set\
-    \ = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;\n\
-    \nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nmt19937_64\
-    \ rng64(chrono::steady_clock::now().time_since_epoch().count());\n#line 2 \"src/string/suffix-automaton.hpp\"\
-    \n\n/**\n * Author: Teetat T.\n * Date: 2024-06-14\n * Description: Suffix Automaton\
-    \ on a node pool (root = 1, 0 = null).\n * Call extend(c) with c in [0,A) for\
-    \ each character. Instance must be\n * global; N > 2|s|. For a large alphabet\
-    \ use map<int,int> nxt[N].\n * Time: $O(|s| \\cdot A)$\n */\n\ntemplate<int N,int\
-    \ A=26>\nstruct SuffixAutomaton{\n    int nxt[N][A],link[N],len[N],occ[N],cnt=1,last=1;\n\
-    \    void extend(int c){\n        int cur=++cnt,p=last;\n        len[cur]=len[last]+1,occ[cur]=1;\n\
+    \ = tree<T,null_type,less<T>,rb_tree_tag,\n    tree_order_statistics_node_update>;\n\
+    \nll seed=chrono::steady_clock::now().time_since_epoch().count();\nmt19937 rng(seed);\n\
+    mt19937_64 rng64(seed);\n#line 2 \"src/string/suffix-automaton.hpp\"\n\n/**\n\
+    \ * Author: Teetat T.\n * Date: 2024-06-14\n * Description: Suffix Automaton on\
+    \ a node pool (root = 1, 0 = null).\n * Call extend(c) with c in [0,A) for each\
+    \ character. Instance must be\n * global; N > 2|s|. For a large alphabet use map<int,int>\
+    \ nxt[N].\n * Time: $O(|s| \\cdot A)$\n */\n\ntemplate<int N,int A=26>\nstruct\
+    \ SuffixAutomaton{\n    int nxt[N][A],link[N],len[N],occ[N],cnt=1,last=1;\n  \
+    \  void extend(int c){\n        int cur=++cnt,p=last;\n        len[cur]=len[last]+1,occ[cur]=1;\n\
     \        for(;p&&!nxt[p][c];p=link[p])nxt[p][c]=cur;\n        if(!p)link[cur]=1;\n\
     \        else if(int q=nxt[p][c];len[p]+1==len[q])link[cur]=q;\n        else{\n\
     \            int r=++cnt;\n            len[r]=len[p]+1,link[r]=link[q];\n    \
@@ -85,8 +85,8 @@ data:
   isVerificationFile: true
   path: verify/string/suffix-automaton/number_of_substrings.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 23:41:23+07:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-09 00:06:27+07:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/string/suffix-automaton/number_of_substrings.test.cpp
 layout: document
