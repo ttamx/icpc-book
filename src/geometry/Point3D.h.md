@@ -47,8 +47,8 @@ data:
   isVerificationFile: false
   path: src/geometry/Point3D.h
   requiredBy:
-  - src/geometry/3dHull.h
   - src/geometry/DelaunayTriangulation.h
+  - src/geometry/3dHull.h
   timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

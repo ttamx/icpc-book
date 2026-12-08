@@ -89,7 +89,7 @@ data:
     - icon: ':warning:'
       path: src/geometry/ClosestPair.h
       title: src/geometry/ClosestPair.h
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/ConvexHull.h
       title: src/geometry/ConvexHull.h
     - icon: ':warning:'
@@ -98,22 +98,22 @@ data:
     - icon: ':warning:'
       path: src/geometry/FastDelaunay.h
       title: src/geometry/FastDelaunay.h
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/GeoUtils.h
       title: src/geometry/GeoUtils.h
     - icon: ':warning:'
       path: src/geometry/HalfPlane.h
       title: src/geometry/HalfPlane.h
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/HullDiameter.h
       title: src/geometry/HullDiameter.h
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/InsidePoly.h
       title: src/geometry/InsidePoly.h
     - icon: ':warning:'
       path: src/geometry/LineHullIntersection.h
       title: src/geometry/LineHullIntersection.h
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/ManhattanMST.h
       title: src/geometry/ManhattanMST.h
     - icon: ':warning:'
@@ -122,7 +122,7 @@ data:
     - icon: ':warning:'
       path: src/geometry/MinEnclosingCircle.h
       title: src/geometry/MinEnclosingCircle.h
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/Point.h
       title: src/geometry/Point.h
     - icon: ':warning:'
@@ -131,7 +131,7 @@ data:
     - icon: ':warning:'
       path: src/geometry/PointInsideHull.h
       title: src/geometry/PointInsideHull.h
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/geometry/PolyCut.h
       title: src/geometry/PolyCut.h
     - icon: ':warning:'
@@ -148,7 +148,7 @@ data:
       title: src/geometry/sphericalDistance.h
   - name: src/graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/graph/k-th-shortest-path.hpp
       title: src/graph/k-th-shortest-path.hpp
   - name: src/linear-algebra
@@ -156,7 +156,7 @@ data:
     - icon: ':warning:'
       path: src/linear-algebra/gauss-double.hpp
       title: src/linear-algebra/gauss-double.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/linear-algebra/gauss-mod.hpp
       title: src/linear-algebra/gauss-mod.hpp
     - icon: ':warning:'
@@ -169,13 +169,13 @@ data:
       title: src/linear-programming/Simplex.h
   - name: src/miscellaneous
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/miscellaneous/integrate.hpp
       title: src/miscellaneous/integrate.hpp
     - icon: ':warning:'
       path: src/miscellaneous/kd-lis.hpp
       title: src/miscellaneous/kd-lis.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/miscellaneous/range-inversion.hpp
       title: src/miscellaneous/range-inversion.hpp
     - icon: ':warning:'
@@ -189,28 +189,28 @@ data:
     - icon: ':warning:'
       path: src/number-theory/barrett.hpp
       title: src/number-theory/barrett.hpp
-    - icon: ':x:'
+    - icon: ':question:'
       path: src/number-theory/binpow.hpp
       title: src/number-theory/binpow.hpp
     - icon: ':warning:'
       path: src/number-theory/crt.hpp
       title: src/number-theory/crt.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/discrete-log.hpp
       title: src/number-theory/discrete-log.hpp
     - icon: ':warning:'
       path: src/number-theory/euclid.hpp
       title: src/number-theory/euclid.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/factorization.hpp
       title: src/number-theory/factorization.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/floor-sum.hpp
       title: src/number-theory/floor-sum.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/min25-sieve.hpp
       title: src/number-theory/min25-sieve.hpp
-    - icon: ':x:'
+    - icon: ':question:'
       path: src/number-theory/mod-sqrt.hpp
       title: src/number-theory/mod-sqrt.hpp
     - icon: ':question:'
@@ -219,7 +219,7 @@ data:
     - icon: ':warning:'
       path: src/number-theory/montgomery-modint.hpp
       title: src/number-theory/montgomery-modint.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/number-theory/prime-counting.hpp
       title: src/number-theory/prime-counting.hpp
     - icon: ':warning:'
@@ -227,13 +227,13 @@ data:
       title: src/number-theory/primitive-root.hpp
   - name: src/polynomials
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/berlekamp-massey.hpp
       title: src/polynomials/berlekamp-massey.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: src/polynomials/fft.hpp
       title: src/polynomials/fft.hpp
-    - icon: ':x:'
+    - icon: ':question:'
       path: src/polynomials/formal-power-series.hpp
       title: src/polynomials/formal-power-series.hpp
     - icon: ':warning:'
@@ -245,7 +245,7 @@ data:
     - icon: ':x:'
       path: src/polynomials/multipoint-evaluation.hpp
       title: src/polynomials/multipoint-evaluation.hpp
-    - icon: ':x:'
+    - icon: ':question:'
       path: src/polynomials/ntt.hpp
       title: src/polynomials/ntt.hpp
     - icon: ':x:'
@@ -432,110 +432,110 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/geometry/geo-utils/segment_distance.test.cpp
       title: verify/geometry/geo-utils/segment_distance.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/geometry/geo-utils/segment_intersection.test.cpp
       title: verify/geometry/geo-utils/segment_intersection.test.cpp
   - name: verify/geometry/hull-diameter
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/geometry/hull-diameter/furthest_pair.test.cpp
       title: verify/geometry/hull-diameter/furthest_pair.test.cpp
   - name: verify/geometry/inside-poly
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/geometry/inside-poly/polygon_point_containment.test.cpp
       title: verify/geometry/inside-poly/polygon_point_containment.test.cpp
   - name: verify/geometry/manhattan-mst
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/geometry/manhattan-mst/manhattanmst.test.cpp
       title: verify/geometry/manhattan-mst/manhattanmst.test.cpp
   - name: verify/geometry/poly-cut
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/geometry/poly-cut/convex_cut.test.cpp
       title: verify/geometry/poly-cut/convex_cut.test.cpp
   - name: verify/graph/k-th-shortest-path
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
       title: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
   - name: verify/linear-algebra/gauss-mod
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
       title: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
       title: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
       title: verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
       title: verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
   - name: verify/miscellaneous
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/miscellaneous/integral.test.cpp
       title: verify/miscellaneous/integral.test.cpp
   - name: verify/miscellaneous/range-inversion
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
       title: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
   - name: verify/number-theory/discrete-log
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
       title: verify/number-theory/discrete-log/discrete_logarithm_mod.test.cpp
   - name: verify/number-theory/factorization
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/factorization/factorize.test.cpp
       title: verify/number-theory/factorization/factorize.test.cpp
   - name: verify/number-theory/floor-sum
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
       title: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
   - name: verify/number-theory/min25-sieve
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/min25-sieve/sum_of_totient_function.test.cpp
       title: verify/number-theory/min25-sieve/sum_of_totient_function.test.cpp
   - name: verify/number-theory/mod-sqrt
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/mod-sqrt/sqrt_mod.test.cpp
       title: verify/number-theory/mod-sqrt/sqrt_mod.test.cpp
   - name: verify/number-theory/prime-counting
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/number-theory/prime-counting/counting_primes.test.cpp
       title: verify/number-theory/prime-counting/counting_primes.test.cpp
   - name: verify/polynomials/berlekamp-massey
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
       title: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
   - name: verify/polynomials/fft
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/fft/convolution_mod_1000000007.test.cpp
       title: verify/polynomials/fft/convolution_mod_1000000007.test.cpp
   - name: verify/polynomials/formal-power-series
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
       title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
     - icon: ':x:'

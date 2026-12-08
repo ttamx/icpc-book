@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/mod-sqrt.hpp
     title: src/number-theory/mod-sqrt.hpp
   - icon: ':question:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/formal-power-series.hpp
     title: src/polynomials/formal-power-series.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy: []

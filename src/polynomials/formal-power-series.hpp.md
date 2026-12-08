@@ -1,16 +1,16 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/mod-sqrt.hpp
     title: src/number-theory/mod-sqrt.hpp
   - icon: ':question:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy:
@@ -30,16 +30,16 @@ data:
     path: src/polynomials/taylor-shift.hpp
     title: src/polynomials/taylor-shift.hpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
   - icon: ':x:'
@@ -56,7 +56,7 @@ data:
     title: verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/binpow.hpp\"\n\n/**\n * Author: Teetat\
@@ -301,22 +301,22 @@ data:
   isVerificationFile: false
   path: src/polynomials/formal-power-series.hpp
   requiredBy:
-  - src/polynomials/subproduct-tree.hpp
+  - src/polynomials/sum-of-powers.hpp
   - src/polynomials/multipoint-evaluation.hpp
   - src/polynomials/taylor-shift.hpp
+  - src/polynomials/subproduct-tree.hpp
   - src/polynomials/polynomial-interpolation.hpp
-  - src/polynomials/sum-of-powers.hpp
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+  - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
   - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
   - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
-  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
-  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
 documentation_of: src/polynomials/formal-power-series.hpp
 layout: document
 redirect_from:

@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
     title: verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/graph/k-th-shortest-path.hpp\"\n\n/**\n * Author: Teetat\
@@ -73,7 +73,7 @@ data:
   path: src/graph/k-th-shortest-path.hpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/graph/k-th-shortest-path/k_shortest_walk.test.cpp
 documentation_of: src/graph/k-th-shortest-path.hpp

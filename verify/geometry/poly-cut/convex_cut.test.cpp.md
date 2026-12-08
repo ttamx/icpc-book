@@ -4,20 +4,20 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/GeoUtils.h
     title: src/geometry/GeoUtils.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/PolyCut.h
     title: src/geometry/PolyCut.h
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     ERROR: 1e-5
@@ -55,7 +55,7 @@ data:
   path: verify/geometry/poly-cut/convex_cut.test.cpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/geometry/poly-cut/convex_cut.test.cpp
 layout: document

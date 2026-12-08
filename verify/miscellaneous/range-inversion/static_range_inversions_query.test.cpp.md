@@ -4,14 +4,14 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/miscellaneous/range-inversion.hpp
     title: src/miscellaneous/range-inversion.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_range_inversions_query
@@ -84,7 +84,7 @@ data:
   path: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
 layout: document

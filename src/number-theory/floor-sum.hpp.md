@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
     title: verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/number-theory/floor-sum.hpp\"\n\n/**\n * Author: Teetat\
@@ -29,7 +29,7 @@ data:
   path: src/number-theory/floor-sum.hpp
   requiredBy: []
   timestamp: '2025-07-19 14:29:34+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/number-theory/floor-sum/sum_of_floor_of_linear.test.cpp
 documentation_of: src/number-theory/floor-sum.hpp

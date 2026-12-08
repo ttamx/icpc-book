@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/mod-sqrt.hpp
     title: src/number-theory/mod-sqrt.hpp
   - icon: ':question:'
     path: src/number-theory/modint.hpp
     title: src/number-theory/modint.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/formal-power-series.hpp
     title: src/polynomials/formal-power-series.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy:
@@ -218,8 +218,8 @@ data:
   timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
   - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+  - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
 documentation_of: src/polynomials/subproduct-tree.hpp
 layout: document
 redirect_from:

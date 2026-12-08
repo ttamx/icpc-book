@@ -20,7 +20,7 @@ data:
   - icon: ':warning:'
     path: src/geometry/ClosestPair.h
     title: src/geometry/ClosestPair.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/ConvexHull.h
     title: src/geometry/ConvexHull.h
   - icon: ':warning:'
@@ -29,22 +29,22 @@ data:
   - icon: ':warning:'
     path: src/geometry/FastDelaunay.h
     title: src/geometry/FastDelaunay.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/GeoUtils.h
     title: src/geometry/GeoUtils.h
   - icon: ':warning:'
     path: src/geometry/HalfPlane.h
     title: src/geometry/HalfPlane.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/HullDiameter.h
     title: src/geometry/HullDiameter.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/InsidePoly.h
     title: src/geometry/InsidePoly.h
   - icon: ':warning:'
     path: src/geometry/LineHullIntersection.h
     title: src/geometry/LineHullIntersection.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/ManhattanMST.h
     title: src/geometry/ManhattanMST.h
   - icon: ':warning:'
@@ -56,7 +56,7 @@ data:
   - icon: ':warning:'
     path: src/geometry/PointInsideHull.h
     title: src/geometry/PointInsideHull.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/PolyCut.h
     title: src/geometry/PolyCut.h
   - icon: ':warning:'
@@ -111,24 +111,24 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/geometry/geo-utils/segment_distance.test.cpp
     title: verify/geometry/geo-utils/segment_distance.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/geo-utils/segment_intersection.test.cpp
     title: verify/geometry/geo-utils/segment_intersection.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/hull-diameter/furthest_pair.test.cpp
     title: verify/geometry/hull-diameter/furthest_pair.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/inside-poly/polygon_point_containment.test.cpp
     title: verify/geometry/inside-poly/polygon_point_containment.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/manhattan-mst/manhattanmst.test.cpp
     title: verify/geometry/manhattan-mst/manhattanmst.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/poly-cut/convex_cut.test.cpp
     title: verify/geometry/poly-cut/convex_cut.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/onlinejudge_verify/documentation/build.py\"\
@@ -164,50 +164,50 @@ data:
   isVerificationFile: false
   path: src/geometry/Point.h
   requiredBy:
-  - src/geometry/PointInsideHull.h
-  - src/geometry/ConvexHull.h
-  - src/geometry/InsidePoly.h
-  - src/geometry/CircleLine.h
-  - src/geometry/FastDelaunay.h
-  - src/geometry/DelaunayTriangulation.h
-  - src/geometry/CircleTangents.h
-  - src/geometry/GeoUtils.h
   - src/geometry/LineHullIntersection.h
-  - src/geometry/Bulldozer.h
-  - src/geometry/CircleIntersection.h
-  - src/geometry/HullDiameter.h
-  - src/geometry/MaxTriangle.h
-  - src/geometry/ManhattanMST.h
+  - src/geometry/HalfPlane.h
+  - src/geometry/PolyUnion.h
   - src/geometry/PolyCut.h
   - src/geometry/kdTree.h
-  - src/geometry/CirclePolyInter.h
-  - src/geometry/PolyUnion.h
-  - src/geometry/HalfPlane.h
+  - src/geometry/DelaunayTriangulation.h
+  - src/geometry/ManhattanMST.h
+  - src/geometry/CircleIntersection.h
+  - src/geometry/Bulldozer.h
+  - src/geometry/CircleLine.h
   - src/geometry/MinEnclosingCircle.h
+  - src/geometry/ConvexHull.h
+  - src/geometry/GeoUtils.h
+  - src/geometry/PointInsideHull.h
+  - src/geometry/HullDiameter.h
+  - src/geometry/CircleTangents.h
+  - src/geometry/MaxTriangle.h
+  - src/geometry/InsidePoly.h
+  - src/geometry/CirclePolyInter.h
+  - src/geometry/FastDelaunay.h
   - src/geometry/ClosestPair.h
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/geometry/geo-utils/polygon_area.test.cpp
-  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
-  - verify/geometry/geo-utils/reflection.test.cpp
-  - verify/geometry/geo-utils/cross_point.test.cpp
-  - verify/geometry/geo-utils/segment_intersection.test.cpp
-  - verify/geometry/geo-utils/projection.test.cpp
+  - verify/geometry/hull-diameter/furthest_pair.test.cpp
   - verify/geometry/geo-utils/counter_clockwise.test.cpp
+  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
   - verify/geometry/geo-utils/segment_distance.test.cpp
   - verify/geometry/geo-utils/is_convex.test.cpp
+  - verify/geometry/geo-utils/cross_point.test.cpp
+  - verify/geometry/geo-utils/reflection.test.cpp
+  - verify/geometry/geo-utils/projection.test.cpp
+  - verify/geometry/geo-utils/polygon_area.test.cpp
+  - verify/geometry/geo-utils/segment_intersection.test.cpp
   - verify/geometry/inside-poly/polygon_point_containment.test.cpp
-  - verify/geometry/circle-line/circle_line_cross_points.test.cpp
-  - verify/geometry/hull-diameter/furthest_pair.test.cpp
   - verify/geometry/poly-cut/convex_cut.test.cpp
+  - verify/geometry/circle-intersection/circle_cross_points.test.cpp
+  - verify/geometry/manhattan-mst/manhattanmst.test.cpp
+  - verify/geometry/circle-poly-inter/circle_polygon_area.test.cpp
+  - verify/geometry/circle-line/circle_line_cross_points.test.cpp
   - verify/geometry/convex-hull/static_convex_hull.test.cpp
-  - verify/geometry/circle-tangents/circle_intersection_count.test.cpp
   - verify/geometry/circle-tangents/common_tangent.test.cpp
   - verify/geometry/circle-tangents/tangent_to_circle.test.cpp
-  - verify/geometry/circle-intersection/circle_cross_points.test.cpp
-  - verify/geometry/circle-poly-inter/circle_polygon_area.test.cpp
-  - verify/geometry/manhattan-mst/manhattanmst.test.cpp
+  - verify/geometry/circle-tangents/circle_intersection_count.test.cpp
 documentation_of: src/geometry/Point.h
 layout: document
 redirect_from:

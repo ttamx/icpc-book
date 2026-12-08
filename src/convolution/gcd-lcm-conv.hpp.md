@@ -55,8 +55,8 @@ data:
   timestamp: '2026-10-26 18:23:08+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
   - verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
+  - verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
 documentation_of: src/convolution/gcd-lcm-conv.hpp
 layout: document
 redirect_from:

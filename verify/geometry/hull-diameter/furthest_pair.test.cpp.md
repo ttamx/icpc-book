@@ -4,20 +4,20 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/ConvexHull.h
     title: src/geometry/ConvexHull.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/HullDiameter.h
     title: src/geometry/HullDiameter.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/furthest_pair
@@ -53,7 +53,7 @@ data:
   path: verify/geometry/hull-diameter/furthest_pair.test.cpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/geometry/hull-diameter/furthest_pair.test.cpp
 layout: document

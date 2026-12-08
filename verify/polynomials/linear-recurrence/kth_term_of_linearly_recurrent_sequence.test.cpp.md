@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/number-theory/binpow.hpp
     title: src/number-theory/binpow.hpp
   - icon: ':question:'
@@ -13,7 +13,7 @@ data:
   - icon: ':x:'
     path: src/polynomials/linear-recurrence.hpp
     title: src/polynomials/linear-recurrence.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   _extendedRequiredBy: []

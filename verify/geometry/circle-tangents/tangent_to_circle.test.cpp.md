@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: src/geometry/CircleTangents.h
     title: src/geometry/CircleTangents.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy: []

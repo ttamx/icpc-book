@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
     title: verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"src/miscellaneous/range-inversion.hpp\"\n\n/**\n * Author:\
@@ -76,7 +76,7 @@ data:
   path: src/miscellaneous/range-inversion.hpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/miscellaneous/range-inversion/static_range_inversions_query.test.cpp
 documentation_of: src/miscellaneous/range-inversion.hpp

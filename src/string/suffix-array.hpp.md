@@ -59,8 +59,8 @@ data:
   timestamp: '2026-12-09 00:06:27+07:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/string/suffix-array/number_of_substrings.test.cpp
   - verify/string/suffix-array/suffixarray.test.cpp
+  - verify/string/suffix-array/number_of_substrings.test.cpp
 documentation_of: src/string/suffix-array.hpp
 layout: document
 redirect_from:

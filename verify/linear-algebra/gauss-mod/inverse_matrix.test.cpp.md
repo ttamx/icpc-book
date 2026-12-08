@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: src/contest/template.hpp
     title: src/contest/template.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/linear-algebra/gauss-mod.hpp
     title: src/linear-algebra/gauss-mod.hpp
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: src/number-theory/modint.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/inverse_matrix
@@ -119,7 +119,7 @@ data:
   path: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
   requiredBy: []
   timestamp: '2026-12-09 00:06:27+07:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
 layout: document

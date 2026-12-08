@@ -68,8 +68,8 @@ data:
   timestamp: '2026-10-26 18:23:08+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/convolution/bitwise-conv/bitwise_xor_convolution.test.cpp
   - verify/convolution/bitwise-conv/bitwise_and_convolution.test.cpp
+  - verify/convolution/bitwise-conv/bitwise_xor_convolution.test.cpp
 documentation_of: src/convolution/bitwise-conv.hpp
 layout: document
 redirect_from:

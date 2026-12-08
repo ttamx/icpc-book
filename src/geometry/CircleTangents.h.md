@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy: []
@@ -53,9 +53,9 @@ data:
   timestamp: '2026-10-26 18:23:08+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/geometry/circle-tangents/circle_intersection_count.test.cpp
   - verify/geometry/circle-tangents/common_tangent.test.cpp
   - verify/geometry/circle-tangents/tangent_to_circle.test.cpp
+  - verify/geometry/circle-tangents/circle_intersection_count.test.cpp
 documentation_of: src/geometry/CircleTangents.h
 layout: document
 redirect_from:

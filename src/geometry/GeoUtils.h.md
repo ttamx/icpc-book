@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/InsidePoly.h
     title: src/geometry/InsidePoly.h
   - icon: ':warning:'
@@ -42,18 +42,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/geometry/geo-utils/segment_distance.test.cpp
     title: verify/geometry/geo-utils/segment_distance.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/geo-utils/segment_intersection.test.cpp
     title: verify/geometry/geo-utils/segment_intersection.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/inside-poly/polygon_point_containment.test.cpp
     title: verify/geometry/inside-poly/polygon_point_containment.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/poly-cut/convex_cut.test.cpp
     title: verify/geometry/poly-cut/convex_cut.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://vlecomte.github.io/cp-geo.pdf,
@@ -114,22 +114,22 @@ data:
   isVerificationFile: false
   path: src/geometry/GeoUtils.h
   requiredBy:
-  - src/geometry/PointInsideHull.h
-  - src/geometry/InsidePoly.h
   - src/geometry/PolyUnion.h
   - src/geometry/MinEnclosingCircle.h
+  - src/geometry/PointInsideHull.h
+  - src/geometry/InsidePoly.h
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/geometry/geo-utils/polygon_area.test.cpp
-  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
-  - verify/geometry/geo-utils/reflection.test.cpp
-  - verify/geometry/geo-utils/cross_point.test.cpp
-  - verify/geometry/geo-utils/segment_intersection.test.cpp
-  - verify/geometry/geo-utils/projection.test.cpp
   - verify/geometry/geo-utils/counter_clockwise.test.cpp
+  - verify/geometry/geo-utils/circumscribed_circle.test.cpp
   - verify/geometry/geo-utils/segment_distance.test.cpp
   - verify/geometry/geo-utils/is_convex.test.cpp
+  - verify/geometry/geo-utils/cross_point.test.cpp
+  - verify/geometry/geo-utils/reflection.test.cpp
+  - verify/geometry/geo-utils/projection.test.cpp
+  - verify/geometry/geo-utils/polygon_area.test.cpp
+  - verify/geometry/geo-utils/segment_intersection.test.cpp
   - verify/geometry/inside-poly/polygon_point_containment.test.cpp
   - verify/geometry/poly-cut/convex_cut.test.cpp
 documentation_of: src/geometry/GeoUtils.h

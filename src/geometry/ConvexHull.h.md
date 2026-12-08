@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: src/geometry/Point.h
     title: src/geometry/Point.h
   _extendedRequiredBy:
@@ -12,12 +12,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/geometry/convex-hull/static_convex_hull.test.cpp
     title: verify/geometry/convex-hull/static_convex_hull.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/geometry/hull-diameter/furthest_pair.test.cpp
     title: verify/geometry/hull-diameter/furthest_pair.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/stjepang/snippets/blob/master/convex_hull.cpp
@@ -50,7 +50,7 @@ data:
   requiredBy:
   - src/geometry/MaxTriangle.h
   timestamp: '2026-10-26 18:23:08+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/geometry/hull-diameter/furthest_pair.test.cpp
   - verify/geometry/convex-hull/static_convex_hull.test.cpp

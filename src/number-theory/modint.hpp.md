@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/formal-power-series.hpp
     title: src/polynomials/formal-power-series.hpp
   - icon: ':x:'
@@ -11,7 +11,7 @@ data:
   - icon: ':x:'
     path: src/polynomials/multipoint-evaluation.hpp
     title: src/polynomials/multipoint-evaluation.hpp
-  - icon: ':x:'
+  - icon: ':question:'
     path: src/polynomials/ntt.hpp
     title: src/polynomials/ntt.hpp
   - icon: ':x:'
@@ -39,34 +39,34 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
     title: verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
     title: verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
     title: verify/linear-algebra/gauss-mod/matrix_det.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
     title: verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
     title: verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/number-theory/min25-sieve/sum_of_totient_function.test.cpp
     title: verify/number-theory/min25-sieve/sum_of_totient_function.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
     title: verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
     title: verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
   - icon: ':x:'
@@ -168,40 +168,40 @@ data:
   isVerificationFile: false
   path: src/number-theory/modint.hpp
   requiredBy:
-  - src/polynomials/subproduct-tree.hpp
-  - src/polynomials/multipoint-evaluation.hpp
-  - src/polynomials/taylor-shift.hpp
-  - src/polynomials/formal-power-series.hpp
-  - src/polynomials/polynomial-interpolation.hpp
   - src/polynomials/sum-of-powers.hpp
   - src/polynomials/linear-recurrence.hpp
+  - src/polynomials/multipoint-evaluation.hpp
   - src/polynomials/ntt.hpp
+  - src/polynomials/taylor-shift.hpp
+  - src/polynomials/subproduct-tree.hpp
+  - src/polynomials/polynomial-interpolation.hpp
+  - src/polynomials/formal-power-series.hpp
   timestamp: '2026-10-26 04:09:11+07:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/number-theory/min25-sieve/sum_of_totient_function.test.cpp
-  - verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
-  - verify/linear-algebra/gauss-mod/matrix_det.test.cpp
-  - verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
-  - verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
-  - verify/convolution/bitwise-conv/bitwise_xor_convolution.test.cpp
-  - verify/convolution/bitwise-conv/bitwise_and_convolution.test.cpp
-  - verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
-  - verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
   - verify/tree/static-top-tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
   - verify/tree/static-top-tree/point_set_tree_path_composite_sum.test.cpp
   - verify/tree/link-cut-tree/dynamic_tree_vertex_set_path_composite.test.cpp
+  - verify/linear-algebra/gauss-mod/matrix_det.test.cpp
+  - verify/linear-algebra/gauss-mod/matrix_rank.test.cpp
+  - verify/linear-algebra/gauss-mod/inverse_matrix.test.cpp
+  - verify/linear-algebra/gauss-mod/system_of_linear_equations.test.cpp
+  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+  - verify/polynomials/ntt/convolution_mod.test.cpp
   - verify/polynomials/linear-recurrence/kth_term_of_linearly_recurrent_sequence.test.cpp
   - verify/polynomials/berlekamp-massey/find_linear_recurrence.test.cpp
-  - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
-  - verify/polynomials/ntt/convolution_mod.test.cpp
-  - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
-  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
-  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
   - verify/polynomials/formal-power-series/exp_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/pow_of_formal_power_series.test.cpp
   - verify/polynomials/formal-power-series/log_of_formal_power_series.test.cpp
-  - verify/polynomials/polynomial-interpolation/polynomial_interpolation.test.cpp
+  - verify/polynomials/formal-power-series/inv_of_formal_power_series.test.cpp
+  - verify/polynomials/formal-power-series/sqrt_of_formal_power_series.test.cpp
+  - verify/polynomials/taylor-shift/polynomial_taylor_shift.test.cpp
+  - verify/polynomials/multipoint-evaluation/multipoint_evaluation.test.cpp
+  - verify/convolution/bitwise-conv/bitwise_and_convolution.test.cpp
+  - verify/convolution/bitwise-conv/bitwise_xor_convolution.test.cpp
+  - verify/convolution/gcd-lcm-conv/gcd_convolution.test.cpp
+  - verify/convolution/gcd-lcm-conv/lcm_convolution.test.cpp
 documentation_of: src/number-theory/modint.hpp
 layout: document
 redirect_from:
